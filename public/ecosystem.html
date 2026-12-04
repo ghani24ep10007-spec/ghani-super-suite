@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Ecosystem Hub — GitHub • Vercel • Cloudflare • Supabase • AI Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#1E3A5F] dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 px-3 py-1 rounded-full mb-2">
+          <span>REAL-TIME DYNAMIC SYNC</span> • <span id="syncTime" class="mono">Memuat...</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Ghani Dynamic Cloud Ecosystem Hub</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Terhubung langsung ke GitHub (<span class="mono">ghani24ep10007-spec</span>), Vercel, Cloudflare Pages, Supabase (<span class="mono">rcabjsojpqgljbefadpt</span>) &amp; Google AI Studio.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 no-print">
+        <a href="/" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl">← Super-Suite</a>
+        <button onclick="loadSync()" class="bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-extrabold px-4 py-2 rounded-xl">↻ Sync Real-Time</button>
+        <button onclick="exportEcosystemCsv()" class="bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">⬇ CSV</button>
+        <button onclick="toggleTheme()" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold px-3 py-2 rounded-xl">🌓</button>
+      </div>
+    </header>
+
+    <!-- 4 KPI Executive Tiles (Pola Z) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-500">Layanan Cloud Aktif</div>
+        <div id="kOnline" class="mono text-2xl font-extrabold text-[#1E3A5F] dark:text-sky-400 mt-1">-</div>
+        <div id="kSla" class="text-[11px] text-slate-500 mt-0.5">SLA: -</div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-500">Repositori GitHub Live</div>
+        <div id="kRepos" class="mono text-2xl font-extrabold mt-1">-</div>
+        <div class="mono text-[10px] text-slate-500 mt-0.5">github.com/ghani24ep10007-spec</div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-500">Rata Latensi Lintas Cloud</div>
+        <div id="kLat" class="mono text-2xl font-extrabold mt-1">- ms</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Vercel + Cloudflare + Supabase</div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border-2 border-orange-400 rounded-2xl p-4">
+        <div class="text-xs text-slate-500">Identitas 3-Email Aktif</div>
+        <div class="mono text-2xl font-extrabold text-orange-600 dark:text-orange-400 mt-1">3 Akun</div>
+        <div class="text-[11px] font-semibold text-orange-600 mt-0.5">Auto-Failover AI Studio</div>
+      </div>
+    </section>
+
+    <!-- Quick Portal Links (Semua Dashboard & Produksi dalam 1 Baris) -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs no-print">
+      <a href="https://github.com/ghani24ep10007-spec" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 hover:border-[#1E3A5F] border border-slate-200 dark:border-slate-800 rounded-xl p-3 font-bold text-center">🐙 GitHub Spec ↗</a>
+      <a href="https://vercel.com/ghanisyifanur-6980" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 hover:border-[#1E3A5F] border border-slate-200 dark:border-slate-800 rounded-xl p-3 font-bold text-center">▲ Vercel Team ↗</a>
+      <a href="https://supabase.com/dashboard/project/rcabjsojpqgljbefadpt" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 hover:border-[#1E3A5F] border border-slate-200 dark:border-slate-800 rounded-xl p-3 font-bold text-center">⚡ Supabase DB ↗</a>
+      <a href="https://barcode-instansi-pro.pages.dev/" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 hover:border-[#1E3A5F] border border-slate-200 dark:border-slate-800 rounded-xl p-3 font-bold text-center">🏷️ Barcode Pro ↗</a>
+      <a href="https://aistudio.google.com/u/3/apps" target="_blank" rel="noopener noreferrer" class="bg-orange-600 hover:bg-orange-500 text-white rounded-xl p-3 font-extrabold text-center">✨ AI Studio Apps ↗</a>
+      <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 hover:border-[#1E3A5F] border border-slate-200 dark:border-slate-800 rounded-xl p-3 font-bold text-center">☁️ Cloudflare ↗</a>
+    </section>
+
+    <!-- ROW 1: KNAFLIC LATENCY CHART + 3-EMAIL IDENTITY & AI STUDIO DYNAMIC RUNNER -->
+    <section class="grid lg:grid-cols-12 gap-6">
+      <!-- Grafik Batang Horizontal Terurut Mulai 0 (1 Warna Aksen) -->
+      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-2">
+        <span class="text-[10px] font-bold uppercase text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Batang Horizontal Terurut • Mulai 0 ms</span>
+        <h2 id="titleLat" class="text-sm font-extrabold">Latensi Real-Time Lintas Vercel, Cloudflare Pages &amp; Supabase (ms)</h2>
+        <p class="text-[11px] text-slate-500">Navy = tercepat (&lt; 350 ms) • Abu-abu = normal • <span class="text-orange-600 font-bold">Oranye = lambat (&gt; 800 ms) / offline</span></p>
+        <div class="h-64"><canvas id="chLat"></canvas></div>
+      </div>
+
+      <!-- Dynamic Google AI Studio 3-Email Failover Console -->
+      <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-orange-600 bg-orange-50 dark:bg-orange-950 px-2 py-0.5 rounded">Google AI Studio • 3-Email Auto-Failover</span>
+            <h2 class="text-sm font-extrabold mt-1">Eksekusi Dinamis AI Studio (Rotasi 3 Email)</h2>
+          </div>
+          <a href="https://aistudio.google.com/u/3/apps" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#1E3A5F] dark:text-sky-400 underline">Buka AI Studio ↗</a>
+        </div>
+
+        <div id="emailSlots" class="space-y-2 text-xs"></div>
+
+        <form id="aiRunForm" class="flex gap-2 no-print">
+          <input id="aiPrompt" required placeholder="Kirim perintah dinamis ke AI Studio (mis. Evaluasi arsitektur BarcodePro + Supabase)..." class="flex-1 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2 text-xs" />
+          <button type="submit" class="bg-[#1E3A5F] hover:bg-slate-800 text-white font-extrabold text-xs px-4 py-2 rounded-xl">Jalankan</button>
+        </form>
+        <pre id="aiResult" class="mono text-[11px] bg-slate-950 text-emerald-300 p-3.5 rounded-xl max-h-44 overflow-auto whitespace-pre-wrap">Siap menjalankan AI Studio dengan rotasi otomatis 3 email Anda...</pre>
+      </div>
+    </section>
+
+    <!-- ROW 2: LIVE GITHUB REPOSITORIES (ghani24ep10007-spec) + IMPOR CSV/JSON -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold">🐙 Repositori Live GitHub: <span class="mono text-[#1E3A5F] dark:text-sky-400">github.com/ghani24ep10007-spec</span></h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Ditarik langsung secara dinamis dari GitHub REST API (tanpa daftar statis).</p>
+        </div>
+        <div class="flex gap-2 no-print">
+          <input id="repoFilter" oninput="renderRepos()" placeholder="Cari repositori..." class="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-1.5 text-xs w-48" />
+          <label class="bg-slate-100 dark:bg-slate-800 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">
+            📂 Impor CSV/JSON
+            <input type="file" accept=".csv,.json" class="hidden" onchange="importCustomCsv(event)" />
+          </label>
+        </div>
+      </div>
+      <div id="repoGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs"></div>
+    </section>
+
+  </div>
+
+  <script>
+    if (window.ChartDataLabels) Chart.register(ChartDataLabels);
+    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+    Chart.defaults.plugins.datalabels = { display: false };
+
+    const K_AI_KEYS = 'ghani_aistudio_3email_keys_v1';
+    function esc(v) {
+      return String(v === null || v === undefined ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/`/g, '&#96;');
+    }
+    function safeUrl(raw) {
+      try { const u = new URL(String(raw || '').trim()); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.toString() : '#'; }
+      catch { return '#'; }
+    }
+    function isDark() { return document.documentElement.classList.contains('dark'); }
+    function toggleTheme() { document.documentElement.classList.toggle('dark'); if (syncData) renderLatencyChart(); }
+
+    let syncData = null, chLat = null;
+
+    function getSavedKeys() {
+      try { return JSON.parse(localStorage.getItem(K_AI_KEYS) || '{}'); } catch { return {}; }
+    }
+    function saveSlotKey(id, val) {
+      const k = getSavedKeys(); k[id] = val.trim();
+      localStorage.setItem(K_AI_KEYS, JSON.stringify(k));
+    }
+
+    async function loadSync() {
+      document.getElementById('syncTime').textContent = 'Menyinkronkan...';
+      const d = await fetch('/api/ecosystem-sync').then(r => r.json());
+      if (d.status !== 'success') return;
+      syncData = d;
+      const s = d.summary;
+
+      document.getElementById('syncTime').textContent = new Date(d.synced_at).toLocaleTimeString('id-ID') + ' WIB';
+      document.getElementById('kOnline').textContent = s.services_online + ' / ' + s.services_total;
+      document.getElementById('kSla').textContent = 'SLA: ' + Number(s.sla_pct).toLocaleString('id-ID') + '%';
+      document.getElementById('kRepos').textContent = s.github_repos_count + ' Repo';
+      document.getElementById('kLat').textContent = s.avg_latency_ms + ' ms';
+
+      renderLatencyChart();
+      renderEmailSlots();
+      renderRepos();
+    }
+
+    function renderLatencyChart() {
+      const rows = (syncData.services || []).slice().sort((a, b) => (b.ok ? b.latencyMs : 9999) - (a.ok ? a.latencyMs : 9999));
+      const fast = (syncData.services || []).filter(x => x.ok).sort((a, b) => a.latencyMs - b.latencyMs)[0];
+      if (fast) document.getElementById('titleLat').textContent = fast.nama + ' tercepat (' + fast.latencyMs + ' ms) dari ' + syncData.summary.services_online + ' layanan aktif';
+
+      const tCol = isDark() ? '#E2E8F0' : '#1E293B';
+      if (chLat) chLat.destroy();
+      chLat = new Chart(document.getElementById('chLat'), {
+        type: 'bar',
+        data: {
+          labels: rows.map(r => r.kode + ' (' + r.platform + ')'),
+          datasets: [{
+            data: rows.map(r => r.ok ? r.latencyMs : 0),
+            backgroundColor: rows.map(r => (!r.ok || r.latencyMs > 800) ? '#EA580C' : (r.latencyMs < 350 ? '#1E3A5F' : '#CBD5E1')),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          layout: { padding: { right: 56 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: { display: true, anchor: 'end', align: 'right', color: tCol, font: { size: 10, weight: 'bold' }, formatter: (v, c) => rows[c.dataIndex].ok ? (v + ' ms') : 'OFFLINE' }
+          },
+          scales: { x: { beginAtZero: true, display: false }, y: { grid: { display: false }, ticks: { color: tCol, font: { size: 10, weight: '600' } } } }
+        }
+      });
+    }
+
+    function renderEmailSlots() {
+      const saved = getSavedKeys();
+      document.getElementById('emailSlots').innerHTML = (syncData.emails || []).map((e, i) =>
+        '<div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 space-y-1.5">' +
+          '<div class="flex justify-between items-center"><span class="font-bold">#' + (i + 1) + ' ' + esc(e.email) + '</span>' +
+          '<span class="mono text-[10px] px-2 py-0.5 rounded ' + (e.serverKeyConfigured ? 'bg-[#1E3A5F] text-white' : 'bg-slate-200 dark:bg-slate-800') + '">' + (e.serverKeyConfigured ? 'Env Aktif' : 'Key Browser Opsional') + '</span></div>' +
+          '<div class="flex items-center gap-2"><span class="text-[10px] text-slate-500 flex-1">' + esc(e.role) + '</span>' +
+          '<input type="password" value="' + esc(saved[e.id] || '') + '" onchange="saveSlotKey(\'' + esc(e.id) + '\', this.value)" placeholder="Gemini API Key..." class="w-40 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 rounded px-2 py-1 text-[10px] mono" /></div></div>'
+      ).join('');
+    }
+
+    function renderRepos() {
+      const q = document.getElementById('repoFilter').value.toLowerCase().trim();
+      const repos = ((syncData && syncData.github && syncData.github.repos) || []).filter(r =>
+        r.name.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.language.toLowerCase().includes(q)
+      );
+      document.getElementById('repoGrid').innerHTML = repos.length
+        ? repos.map(r =>
+          '<div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex flex-col justify-between space-y-2">' +
+            '<div><div class="flex justify-between items-center"><span class="mono text-[10px] font-bold text-[#1E3A5F] dark:text-sky-400">' + esc(r.language) + '</span>' +
+            '<span class="mono text-[10px] text-slate-400">' + esc(String(r.updated_at || '').slice(0, 10)) + '</span></div>' +
+            '<h3 class="font-extrabold text-sm mt-1">' + esc(r.name) + '</h3>' +
+            '<p class="text-[11px] text-slate-500 line-clamp-2 mt-0.5">' + esc(r.description) + '</p></div>' +
+            '<div class="flex gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">' +
+              '<a href="' + esc(safeUrl(r.html_url)) + '" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-[#1E3A5F] text-white font-bold py-1.5 rounded-lg">Kode GitHub ↗</a>' +
+              (r.homepage ? '<a href="' + esc(safeUrl(r.homepage)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 text-center bg-orange-600 text-white font-bold py-1.5 rounded-lg">Live ↗</a>' : '') +
+            '</div></div>'
+        ).join('')
+        : '<div class="col-span-full text-slate-500 py-6 text-center">Belum ada repositori publik ditemukan atau jalankan skrip push PowerShell terlebih dahulu.</div>';
+    }
+
+    document.getElementById('aiRunForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const box = document.getElementById('aiResult');
+      box.textContent = 'Menjalankan Google AI Studio via 3-Email Failover...';
+      const d = await fetch('/api/ecosystem-sync', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: document.getElementById('aiPrompt').value.trim(), keys: getSavedKeys() })
+      }).then(r => r.json());
+      if (d.status === 'success') {
+        const tr = (d.trace || []).map((t, i) => '  ' + (i + 1) + '. ' + t.email + ' => ' + t.result).join('\n');
+        box.textContent = d.reply + '\n\n[3-Email AI Studio Trace | Aktif: ' + d.emailUsed + ']\n' + tr;
+      } else {
+        box.textContent = 'Error: ' + (d.message || 'Gagal');
+      }
+    });
+
+    function importCustomCsv(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const txt = String(r.result);
+          const rows = f.name.endsWith('.json') ? JSON.parse(txt) : txt.split(/\r?\n/).filter(l => l.trim()).slice(1).map(l => {
+            const d = l.includes(';') ? ';' : ','; const c = l.split(d);
+            return { name: c[0] || 'Repo', description: c[1] || '-', language: c[2] || 'CSV', html_url: c[3] || '#', homepage: c[4] || '', updated_at: new Date().toISOString() };
+          });
+          if (syncData && syncData.github) { syncData.github.repos = rows.concat(syncData.github.repos); renderRepos(); }
+        } catch (err) { alert('Gagal impor: ' + err.message); }
+      };
+      r.readAsText(f);
+    }
+
+    function exportEcosystemCsv() {
+      if (!syncData) return;
+      const rows = [['Kode','Nama','Platform','URL','HTTP','Latensi_Ms','Status']];
+      (syncData.services || []).forEach(s => rows.push([s.kode, '"' + s.nama + '"', '"' + s.platform + '"', s.url, s.httpCode, s.latencyMs, '"' + s.detail + '"']));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'dynamic_ecosystem_sync_ghani.csv';
+      a.click();
+    }
+
+    loadSync();
+  </script>
+</body>
+</html>
