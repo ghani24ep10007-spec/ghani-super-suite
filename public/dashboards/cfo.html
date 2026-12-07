@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CFO Treasury & FX Desk</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#111318;color:#f8fafc;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ca8a04;padding-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:18px 0}.card{background:#1b1f2a;border:1px solid #475569;border-radius:12px;padding:16px}input{width:100%;padding:10px;border-radius:8px;border:1px solid #64748b;background:#0f172a;color:#fff;margin-top:6px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #334155;text-align:left}a.lnk{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:8px;background:#eab308;color:#111827;text-decoration:none;font-weight:700}button{padding:8px 14px;border-radius:8px;border:0;background:#ef4444;color:#fff;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#facc15;font-size:20px">CFO • Treasury &amp; FX Stress-Test Desk</strong><div id="who" style="font-size:12px;color:#cbd5e1"></div></div><button id="btnLogout">Logout CFO</button></div>
+<div class="grid">
+  <div class="card"><h3>Simulator Beban Cloud USD/IDR</h3><div id="fxRate" style="color:#facc15;font-weight:700"></div><label>Estimasi Langganan SaaS/VPS Asing (USD/bulan)</label><input id="usdInput" type="number" value="50" min="1"><p id="fxOut" style="font-size:15px;font-weight:700;margin-top:12px"></p><div id="apps"></div></div>
+  <div class="card"><h3>Divergensi Sektor Perbankan IDX</h3><table><thead><tr><th>Emiten</th><th>Harga (IDR)</th><th>Perubahan</th></tr></thead><tbody id="banks"></tbody></table></div>
+</div>
+<script type="module">
+import { bootIsolatedDashboard, fmtIdr, fmtPct } from '/dashboards/guard.js';
+bootIsolatedDashboard('cfo', (u, w) => {
+  document.getElementById('who').textContent = u.email + ' (' + u.roleId + ')';
+  document.getElementById('fxRate').textContent = 'Spot LIVE-API: ' + fmtIdr(w.usdIdr) + ' / USD';
+  const recalc = () => {
+    const usd = Number(document.getElementById('usdInput').value || 0);
+    const mo = usd * w.usdIdr;
+    document.getElementById('fxOut').textContent = 'Beban: ' + fmtIdr(mo) + '/bulan (' + fmtIdr(mo * 12) + '/tahun)';
+  };
+  document.getElementById('usdInput').addEventListener('input', recalc);
+  recalc();
+  document.getElementById('banks').innerHTML = w.bankingSector.map(b => '<tr><td><strong>' + b.ticker + '</strong><br><small>' + b.name + '</small></td><td>' + b.price.toLocaleString('id-ID') + '</td><td>' + fmtPct(b.changePct) + '</td></tr>').join('');
+  document.getElementById('apps').innerHTML = w.apps.map(a => '<a class="lnk" target="_blank" href="' + a.url + '">' + a.name + '</a>').join('');
+});
+</script></body></html>

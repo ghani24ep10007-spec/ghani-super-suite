@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHANI SUPER-SUITE /owner — Full Analysis, CD Center & Single-Fn Router</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--navy:#1E3A5F;--orange:#EA580C;--gray:#CBD5E1;--code:#0b1220;--codeink:#6ee7b7}
+    [data-theme="dark"]{--bg:#0b1120;--card:#111827;--ink:#f1f5f9;--muted:#94a3b8;--line:#1f2937;--code:#030712;--codeink:#34d399}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    .wrap{max-width:1240px;margin:0 auto;padding:18px}
+    .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin:16px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .card-warn{border:2px solid var(--orange)}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+    .b-navy{background:var(--navy);color:#fff}
+    .b-orange{background:var(--orange);color:#fff}
+    .b-gray{background:var(--line);color:var(--ink)}
+    .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+    .btn-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .btn-orange{background:var(--orange);color:#fff;border-color:var(--orange)}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+    .tab-active{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+    input,select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12px;font-family:inherit}
+    .mono{font-family:ui-monospace,Consolas,monospace}
+    .kpi{font-size:26px;font-weight:800;margin:4px 0}
+    .muted{color:var(--muted);font-size:12px}
+    .hide{display:none!important}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{color:var(--muted);font-size:11px;text-transform:uppercase}
+    pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;overflow:auto;font-size:11px;max-height:260px;margin:8px 0 0}
+    .login-box{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+    .login-card{max-width:430px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+    .chip{padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--line);cursor:pointer;background:var(--bg);color:var(--ink)}
+    .chip-on{background:var(--navy);color:#fff;border-color:var(--navy)}
+    @media print{.no-print{display:none!important}body{background:#fff;color:#0f172a}.card{break-inside:avoid}}
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. FAIL-CLOSED OWNER LOGIN GATE ==================== -->
+  <section id="loginView" class="login-box">
+    <div class="login-card">
+      <div class="row" style="margin-bottom:10px">
+        <span class="badge b-navy">FAIL-CLOSED 4-EMAIL RBAC</span>
+        <button class="btn" type="button" onclick="toggleTheme()">Tema</button>
+      </div>
+      <h1 style="margin:0 0 6px;font-size:22px">Ghani Super-Suite /owner</h1>
+      <p class="muted" style="margin:0 0 16px">Single Serverless Function (1/12 Vercel) • Zero CDN • Pure Inline SVG Knaflic</p>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:10px">
+        <div>
+          <label class="muted">Email Owner (4-Email Allowlist)</label>
+          <select id="inEmail">
+            <option value="ghani.24ep10007@students.unugha.id">ghani.24ep10007@students.unugha.id</option>
+            <option value="ghani.adinata178@gmail.com">ghani.adinata178@gmail.com</option>
+            <option value="maulanasahir895@gmail.com">maulanasahir895@gmail.com</option>
+            <option value="ghanisyifanur@gmail.com">ghanisyifanur@gmail.com</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">Password Owner (dari Vault NTFS lokal)</label>
+          <input id="inPass" type="password" placeholder="Kosongkan jika memakai Probe Key" autocomplete="current-password" />
+        </div>
+        <div>
+          <label class="muted">Atau SHA-256 Probe Key (Opsional)</label>
+          <input id="inProbe" type="password" placeholder="Probe Key lokal..." />
+        </div>
+        <div id="loginErr" class="hide" style="background:#431407;color:#fed7aa;padding:9px;border-radius:10px;font-size:12px"></div>
+        <button class="btn btn-navy" type="submit" style="padding:11px;font-size:13px">Masuk Aman (HttpOnly Cookie)</button>
+      </form>
+      <p class="muted" style="margin:14px 0 0;font-size:11px">Kredensial tidak pernah ditanam di UI. Ambil dari <span class="mono">E:\Server\Vault_Ghani\OWNER_SUPER_SUITE_ACCESS.txt</span>.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. OWNER COMMAND CENTER ==================== -->
+  <div id="appView" class="wrap hide">
+    <header class="row" style="border-bottom:1px solid var(--line);padding-bottom:14px">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+          <span class="badge b-navy" id="bUser">OWNER</span>
+          <span class="badge b-gray" id="bFn">1/12 FN • ZERO-CDN</span>
+          <span class="badge b-orange" id="bMem">Heap: - MB</span>
+        </div>
+        <h1 style="margin:0;font-size:22px">Ghani Super-Suite — Full Analysis &amp; CD Command Center</h1>
+        <div class="muted">Host: DESKTOP-9RQL6VQ • Main: E:\Server\Projects • Backup: D:\Server • 1 Warna Aksen = 1 Pesan</div>
+      </div>
+      <div class="row no-print" style="gap:6px">
+        <button class="btn btn-navy" onclick="loadFullAnalysis()">↻ Analisis Live</button>
+        <button class="btn" onclick="exportAnalysisCsv()">⬇ CSV</button>
+        <button class="btn" onclick="window.print()">🖨️ PDF</button>
+        <button class="btn" onclick="toggleTheme()">🌓 Tema</button>
+        <button class="btn btn-orange" onclick="doLogout()">Keluar</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs no-print">
+      <button id="t1" class="btn tab-active" onclick="showTab('analysis')">1. Full Analisis WebApp &amp; SVG</button>
+      <button id="t2" class="btn" onclick="showTab('cd')">2. Full CD Center &amp; Ekosistem</button>
+      <button id="t3" class="btn" onclick="showTab('tools')">3. Prompt Studio &amp; Uji SSRF</button>
+      <button id="t4" class="btn" onclick="showTab('etl')">4. ETL CSV/JSON &amp; PMBOK EVM</button>
+    </nav>
+
+    <!-- TAB 1: FULL ANALYSIS + PURE INLINE SVG KNAFLIC -->
+    <main id="p-analysis">
+      <section class="grid4">
+        <div class="card"><div class="muted">WebApp Aktif (HTTP 200)</div><div class="kpi mono" id="kOnline" style="color:var(--navy)">-</div><div class="muted" id="kSla">SLA: -</div></div>
+        <div class="card"><div class="muted">Skor Rata OWASP Headers</div><div class="kpi mono" id="kOwasp">- / 100</div><div class="muted">Target Enterprise &ge; 85</div></div>
+        <div class="card"><div class="muted">Rata-Rata Latensi Edge</div><div class="kpi mono" id="kLat">- ms</div><div class="muted">Target Respons &lt; 600 ms</div></div>
+        <div class="card card-warn"><div class="muted">Risiko KRITIS / TINGGI</div><div class="kpi mono" id="kRisk" style="color:var(--orange)">-</div><div class="muted" style="color:var(--orange);font-weight:700">Prioritas Remediasi</div></div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <div class="badge b-gray">INLINE SVG KNAFLIC • SUMBU MULAI 0</div>
+          <h2 id="svgTitle1" style="margin:8px 0 4px;font-size:14px">Skor Keamanan OWASP Terendah s.d. Tertinggi (0–100)</h2>
+          <div class="muted" style="margin-bottom:10px">Oranye (#EA580C) = &lt; 70 (butuh perbaikan) • Abu-abu = cukup • Navy (#1E3A5F) = &ge; 85</div>
+          <div id="svgOwaspHost"></div>
+        </div>
+        <div class="card">
+          <div class="badge b-gray">INLINE SVG KNAFLIC • DISTRIBUSI PLATFORM</div>
+          <h2 style="margin:8px 0 4px;font-size:14px">Kesehatan Ekosistem per Platform Hosting (Mulai 0)</h2>
+          <div class="muted" style="margin-bottom:10px">Navy = Online HTTP 200 • Oranye = Gangguan / Offline</div>
+          <div id="svgPlatHost"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row" style="margin-bottom:10px">
+          <h3 style="margin:0;font-size:14px">Audit Detail, Risiko &amp; Perintah CD Remediasi</h3>
+          <div class="row no-print" style="gap:6px">
+            <select id="fRisk" onchange="renderAnalysisTable()" style="width:auto">
+              <option value="ALL">Semua Risiko</option>
+              <option value="ISSUE">Hanya Perlu Tindakan</option>
+              <option value="KRITIS">KRITIS</option>
+              <option value="TINGGI">TINGGI</option>
+              <option value="AMAN">AMAN</option>
+            </select>
+            <input id="fSearch" oninput="renderAnalysisTable()" placeholder="Cari WebApp / URL..." style="width:190px" />
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>WebApp &amp; Platform</th><th>HTTP / ms</th><th>OWASP</th><th>Risiko</th><th>Aksi &amp; Perintah CD</th></tr></thead>
+            <tbody id="tbAnalysis"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: FULL CD COMMAND CENTER & EXTERNAL INTEGRATIONS -->
+    <main id="p-cd" class="hide">
+      <section class="card" style="margin-bottom:16px">
+        <h2 style="margin:0 0 8px;font-size:15px">Tautan Ekosistem Terpadu (4-Email Allowlist)</h2>
+        <div id="extLinks" class="row" style="justify-content:flex-start;gap:8px"></div>
+      </section>
+      <section class="card">
+        <div class="row" style="margin-bottom:10px">
+          <div>
+            <h2 style="margin:0;font-size:15px">Full CD Manifest — Seluruh Proyek Lokal di E:\Server\Projects</h2>
+            <div class="muted" id="cdSub">Memuat katalog direktori nyata DESKTOP-9RQL6VQ...</div>
+          </div>
+          <div class="row no-print" style="gap:6px">
+            <input id="cdFilter" oninput="renderCdTable()" placeholder="Filter folder proyek..." style="width:200px" />
+            <button class="btn btn-navy" onclick="copyAllCd()">Salin Semua CD</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Folder Proyek</th><th>Stack</th><th>Perintah PowerShell CD</th><th>Deploy Cepat</th></tr></thead>
+            <tbody id="tbCd"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: PROMPT COMPILER & NEGATIVE SSRF TESTER -->
+    <main id="p-tools" class="hide">
+      <section class="grid2">
+        <div class="card">
+          <h2 style="margin:0 0 8px;font-size:15px">Prompt Compiler (/Prompenggener)</h2>
+          <div id="modWrap" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px"></div>
+          <form id="promptForm" style="display:flex;flex-direction:column;gap:8px">
+            <input id="pRole" value="Senior Full-Stack Cloud Architect (Node 22.x LTS Native ESM)" />
+            <textarea id="pObj" rows="3" required>Optimalkan arsitektur Single Serverless Function dan audit OWASP seluruh WebApp ekosistem Ghani.</textarea>
+            <input id="pCons" value="Zero-Error PS 5.1, Fail-Closed 4-Email RBAC, Inline SVG Knaflic, HTTP 200 verified." />
+            <button class="btn btn-navy" type="submit">Kompilasi Prompt</button>
+          </form>
+          <pre id="pOut">Klik Kompilasi Prompt untuk menyusun prompt terstandar...</pre>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 8px;font-size:15px">Live Negative Security Tester (Anti-SSRF)</h2>
+          <p class="muted">Uji blokir SSRF langsung terhadap <code>/api/ssrf-probe</code> (wajib mengembalikan HTTP 400 untuk IP privat/metadata/Tailscale):</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+            <button class="btn btn-orange" onclick="runSsrf('https://127.0.0.1/admin')">Uji 127.0.0.1</button>
+            <button class="btn btn-orange" onclick="runSsrf('https://169.254.169.254/latest/meta-data/')">Uji Metadata</button>
+            <button class="btn btn-orange" onclick="runSsrf('https://100.64.0.1:8090/')">Uji Tailscale</button>
+            <button class="btn btn-navy" onclick="runSsrf('https://barcode-instansi-pro.pages.dev/')">Uji Valid HTTPS</button>
+          </div>
+          <pre id="ssrfOut">Pilih skenario uji negatif atau positif di atas...</pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 4: ETL CSV/JSON & PMBOK EVM (PURE INLINE SVG) -->
+    <main id="p-etl" class="hide">
+      <section class="grid2">
+        <div class="card">
+          <h2 style="margin:0 0 8px;font-size:15px">Impor CSV / JSON ke Mesin ETL (/api/etl-evm)</h2>
+          <p class="muted">Mendukung koma (,) dan titik koma (;) Excel Indonesia; otomatis hapus duplikat &amp; imputasi nilai kosong.</p>
+          <input type="file" accept=".csv,.json" onchange="importEtlFile(event)" style="margin:8px 0" />
+          <div id="etlStat" class="muted" style="margin-bottom:8px">Menjalankan sampel PMBOK EVM...</div>
+          <div id="svgEtlHost"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:8px">
+            <h2 style="margin:0;font-size:15px">PMBOK EVM: Indeks Biaya CPI (Mulai 0)</h2>
+            <button class="btn btn-navy" onclick="loadEvm()">↻ Hitung EVM</button>
+          </div>
+          <div id="evmSummary" class="muted" style="margin-bottom:10px">-</div>
+          <div id="svgEvmHost"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const ALL_MODS = ['/expertmode','/academic','/TLDR','/simplify','/zero-hallucination','/stepbystep','/deepdive','/critic','/strategy','/human'];
+    let activeMods = ['/expertmode','/academic','/TLDR','/simplify','/zero-hallucination'];
+    let analysisData = null, cdData = null;
+
+    function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+    function safeUrl(u){try{const x=new URL(String(u||'').trim());return (x.protocol==='https:'||x.protocol==='http:')?x.toString():'#'}catch{return '#'}}
+    function fmtId(n,d=1){return Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})}
+    function toggleTheme(){const cur=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme',cur==='dark'?'light':'dark');if(analysisData)renderCharts()}
+    function copyTxt(t){navigator.clipboard.writeText(t)}
+
+    // PURE INLINE SVG HORIZONTAL BAR BUILDER (Knaflic: Start at 0, Direct Labels, 1 Accent Color)
+    function buildInlineBarSvg(rows, maxVal, unit, isRiskFn){
+      if(!rows.length) return '<div class="muted">Tidak ada data.</div>';
+      const w=560, labelW=175, barMax=290, rowH=28, padY=8;
+      const h = rows.length * rowH + padY * 2;
+      const ink = document.documentElement.getAttribute('data-theme')==='dark' ? '#e2e8f0' : '#0f172a';
+      const max = Math.max(maxVal || 1, ...rows.map(r=>Number(r.val)||0));
+      let svg = '<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="Knaflic Bar Chart">';
+      rows.forEach((r,i)=>{
+        const y = padY + i * rowH;
+        const v = Math.max(0, Number(r.val)||0);
+        const bw = Math.max(3, Math.round((v / max) * barMax));
+        const col = isRiskFn(r) ? '#EA580C' : (r.strong ? '#1E3A5F' : '#CBD5E1');
+        const txtCol = isRiskFn(r) ? '#EA580C' : ink;
+        svg += '<text x="'+(labelW-8)+'" y="'+(y+16)+'" text-anchor="end" fill="'+ink+'" font-size="11" font-weight="600">'+esc(String(r.label).slice(0,24))+'</text>';
+        svg += '<rect x="'+labelW+'" y="'+(y+4)+'" width="'+bw+'" height="18" rx="4" fill="'+col+'"/>';
+        svg += '<text x="'+(labelW+bw+7)+'" y="'+(y+16)+'" fill="'+txtCol+'" font-size="11" font-weight="700">'+esc(r.valText || (fmtId(v,0)+unit))+'</text>';
+      });
+      svg += '</svg>';
+      return svg;
+    }
+
+    function buildStackedSvg(plats){
+      if(!plats.length) return '<div class="muted">Tidak ada data.</div>';
+      const w=560, labelW=135, barMax=320, rowH=32, padY=10;
+      const h = plats.length * rowH + padY * 2;
+      const ink = document.documentElement.getAttribute('data-theme')==='dark' ? '#e2e8f0' : '#0f172a';
+      const max = Math.max(1, ...plats.map(p=>p.online+p.issue));
+      let svg = '<svg viewBox="0 0 '+w+' '+h+'" width="100%">';
+      plats.forEach((p,i)=>{
+        const y = padY + i * rowH;
+        const wOk = Math.round((p.online / max) * barMax);
+        const wErr = Math.round((p.issue / max) * barMax);
+        svg += '<text x="'+(labelW-8)+'" y="'+(y+17)+'" text-anchor="end" fill="'+ink+'" font-size="11" font-weight="700">'+esc(p.platform)+'</text>';
+        if(wOk>0) svg += '<rect x="'+labelW+'" y="'+(y+4)+'" width="'+wOk+'" height="20" rx="4" fill="#1E3A5F"/>';
+        if(wErr>0) svg += '<rect x="'+(labelW+wOk+2)+'" y="'+(y+4)+'" width="'+wErr+'" height="20" rx="4" fill="#EA580C"/>';
+        svg += '<text x="'+(labelW+wOk+wErr+9)+'" y="'+(y+17)+'" fill="'+ink+'" font-size="11" font-weight="700">'+p.online+' OK'+(p.issue>0?' / '+p.issue+' Cek':'')+'</text>';
+      });
+      svg += '</svg>';
+      return svg;
+    }
+
+    // AUTH FLOW
+    document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const err=document.getElementById('loginErr'); err.classList.add('hide');
+      const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('inEmail').value,password:document.getElementById('inPass').value,probeKey:document.getElementById('inProbe').value})});
+      const d=await res.json();
+      if(res.ok && d.status==='success'){ enterApp(d.user); }
+      else { err.textContent=d.message||'Login ditolak.'; err.classList.remove('hide'); }
+    });
+
+    async function checkSession(){
+      try{
+        const d=await fetch('/api/auth/status').then(r=>r.json());
+        if(d.authenticated && d.user) enterApp(d.user);
+      }catch{}
+    }
+
+    async function doLogout(){
+      await fetch('/api/auth/logout',{method:'POST'});
+      document.getElementById('appView').classList.add('hide');
+      document.getElementById('loginView').classList.remove('hide');
+    }
+
+    function enterApp(user){
+      document.getElementById('loginView').classList.add('hide');
+      document.getElementById('appView').classList.remove('hide');
+      document.getElementById('bUser').textContent = user.role + ' • ' + user.email;
+      renderMods();
+      loadFullAnalysis();
+      loadCdManifest();
+      loadEvm();
+    }
+
+    function showTab(name){
+      const map={analysis:'t1',cd:'t2',tools:'t3',etl:'t4'};
+      Object.keys(map).forEach(k=>{
+        document.getElementById('p-'+k).classList.toggle('hide',k!==name);
+        document.getElementById(map[k]).classList.toggle('tab-active',k===name);
+      });
+    }
+
+    async function loadFullAnalysis(){
+      const d = await fetch('/api/full-analysis').then(r=>r.json());
+      if(d.status!=='success') return;
+      analysisData = d;
+      const s = d.summary;
+      document.getElementById('bMem').textContent = 'Heap: '+d.memory.heapUsedMb+' MB | RSS: '+d.memory.rssMb+' MB';
+      document.getElementById('kOnline').textContent = s.online + ' / ' + s.total;
+      document.getElementById('kSla').textContent = 'SLA: ' + fmtId(s.slaPct,1) + '%';
+      document.getElementById('kOwasp').textContent = s.avgOwasp + ' / 100';
+      document.getElementById('kLat').textContent = s.avgLatencyMs + ' ms';
+      document.getElementById('kRisk').textContent = (s.riskCounts.KRITIS + s.riskCounts.TINGGI) + ' App';
+      renderCharts();
+      renderAnalysisTable();
+    }
+
+    function renderCharts(){
+      if(!analysisData) return;
+      const top10 = analysisData.apps.slice(0,10);
+      const below70 = analysisData.apps.filter(a=>a.owasp<70).length;
+      document.getElementById('svgTitle1').textContent = below70 + ' dari ' + analysisData.apps.length + ' WebApp di bawah skor OWASP 70/100';
+      document.getElementById('svgOwaspHost').innerHTML = buildInlineBarSvg(
+        top10.map(a=>({label:a.kode+' ('+a.platform+')',val:a.owasp,valText:a.owasp+'/100 • '+a.latencyMs+'ms',strong:a.owasp>=85})),
+        100,'/100',r=>r.val<70
+      );
+      document.getElementById('svgPlatHost').innerHTML = buildStackedSvg(analysisData.byPlatform || []);
+    }
+
+    function renderAnalysisTable(){
+      if(!analysisData) return;
+      const rf = document.getElementById('fRisk').value;
+      const q  = document.getElementById('fSearch').value.toLowerCase().trim();
+      const rows = analysisData.apps.filter(a=>{
+        const mR = rf==='ALL' || (rf==='ISSUE' ? a.risk!=='AMAN' : a.risk===rf);
+        const mQ = a.nama.toLowerCase().includes(q) || a.kode.toLowerCase().includes(q) || a.url.toLowerCase().includes(q);
+        return mR && mQ;
+      });
+      document.getElementById('tbAnalysis').innerHTML = rows.map(a=>{
+        const warn = a.risk==='KRITIS' || a.risk==='TINGGI' || a.risk==='BLOCKED_SSRF';
+        return '<tr><td><div style="font-weight:700">'+esc(a.nama)+'</div><div class="mono muted" style="font-size:10px">'+esc(a.platform)+' • <a href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener noreferrer" style="color:inherit">'+esc(a.url)+'</a></div></td>'+
+          '<td class="mono">'+(a.ok?('OK '+a.httpCode):'ERR '+a.httpCode)+'<br><span class="muted">'+a.latencyMs+' ms</span></td>'+
+          '<td class="mono" style="font-weight:700;color:'+(a.owasp<70?'var(--orange)':'var(--ink)')+'">'+a.owasp+'/100</td>'+
+          '<td><span class="badge '+(warn?'b-orange':'b-navy')+'">'+esc(a.risk)+'</span></td>'+
+          '<td><div style="font-size:11px">'+esc(a.action)+'</div><button class="btn no-print" style="margin-top:4px;padding:3px 7px;font-size:10px" onclick="copyTxt(\''+esc(a.cdCommand.replace(/\\/g,'\\\\'))+'\')">Salin CD</button></td></tr>';
+      }).join('');
+    }
+
+    async function loadCdManifest(){
+      const d = await fetch('/api/cd-manifest').then(r=>r.json());
+      if(d.status!=='success') return;
+      cdData = d;
+      document.getElementById('cdSub').textContent = d.totalLocalProjects + ' folder proyek nyata ditemukan di ' + d.mainRoot + ' (' + d.host + ')';
+      document.getElementById('extLinks').innerHTML = (d.externalLinks||[]).map(l=>
+        '<a class="btn" href="'+esc(safeUrl(l.url))+'" target="_blank" rel="noopener noreferrer">'+esc(l.name)+' ('+esc(l.category)+') ↗</a>'
+      ).join('');
+      renderCdTable();
+    }
+
+    function renderCdTable(){
+      if(!cdData) return;
+      const q = document.getElementById('cdFilter').value.toLowerCase().trim();
+      const list = (cdData.localProjects||[]).filter(p=>p.folder.toLowerCase().includes(q)||p.stack.toLowerCase().includes(q));
+      document.getElementById('tbCd').innerHTML = list.map(p=>
+        '<tr><td style="font-weight:700">'+esc(p.folder)+'</td><td><span class="badge b-gray">'+esc(p.stack)+'</span></td>'+
+        '<td class="mono" style="font-size:11px">'+esc(p.cdCommand)+' <button class="btn no-print" style="padding:2px 6px;font-size:10px" onclick="copyTxt(\''+esc(p.cdCommand.replace(/\\/g,'\\\\'))+'\')">Salin</button></td>'+
+        '<td class="mono" style="font-size:11px">'+esc(p.deployCmd)+'</td></tr>'
+      ).join('');
+    }
+
+    function copyAllCd(){
+      if(!cdData) return;
+      const txt = (cdData.localProjects||[]).map(p=>'# '+p.folder+' ('+p.stack+')\n'+p.cdCommand+'\n'+p.deployCmd).join('\n\n');
+      copyTxt(txt); alert('Seluruh perintah CD disalin ke Clipboard!');
+    }
+
+    function renderMods(){
+      document.getElementById('modWrap').innerHTML = ALL_MODS.map(m=>{
+        const on = activeMods.includes(m);
+        return '<button type="button" class="chip '+(on?'chip-on':'')+'" onclick="toggleMod(\''+m+'\')">'+m+'</button>';
+      }).join('');
+    }
+    function toggleMod(m){activeMods=activeMods.includes(m)?activeMods.filter(x=>x!==m):activeMods.concat([m]);renderMods()}
+
+    document.getElementById('promptForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const d = await fetch('/api/prompt-compiler',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({modifiers:activeMods,role:document.getElementById('pRole').value,objective:document.getElementById('pObj').value,constraints:document.getElementById('pCons').value})}).then(r=>r.json());
+      document.getElementById('pOut').textContent = d.status==='success' ? ('[Skor '+d.score+'/100 • '+d.tokens+' tok]\n\n'+d.compiled) : ('Error: '+d.message);
+    });
+
+    async function runSsrf(url){
+      const out=document.getElementById('ssrfOut'); out.textContent='Menguji '+url+'...';
+      const res=await fetch('/api/ssrf-probe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+      const d=await res.json();
+      out.textContent='HTTP Status: '+res.status+' ('+(res.status===400?'LULUS DIBLOKIR AMAN':'OK')+')\n'+JSON.stringify(d.result||d,null,2);
+    }
+
+    async function loadEvm(){
+      const d=await fetch('/api/etl-evm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'evm'})}).then(r=>r.json());
+      if(d.status!=='success') return;
+      const p=d.portfolio;
+      document.getElementById('evmSummary').textContent='Portofolio CPI '+fmtId(p.cpi,2)+' | SPI '+fmtId(p.spi,2)+' | BAC Rp'+fmtId(p.bac,0)+' Jt | EAC Rp'+fmtId(p.eac,1)+' Jt';
+      document.getElementById('svgEvmHost').innerHTML=buildInlineBarSvg(
+        d.items.map(x=>({label:x.id+' '+x.name,val:x.cpi,valText:'CPI '+fmtId(x.cpi,2)+' ('+x.status+')',strong:x.cpi>=1.05})),
+        1.4,'',r=>r.val<1
+      );
+    }
+
+    function importEtlFile(ev){
+      const f=ev.target.files[0]; if(!f) return;
+      const r=new FileReader();
+      r.onload=async()=>{
+        let arr=[]; const txt=String(r.result);
+        if(f.name.endsWith('.json')){const j=JSON.parse(txt);arr=Array.isArray(j)?j:[j]}
+        else{
+          const lines=txt.split(/\r?\n/).filter(l=>l.trim());
+          const dl=lines[0].split(';').length>lines[0].split(',').length?';':',';
+          const hd=lines[0].split(dl).map(x=>x.replace(/^"|"$/g,'').trim());
+          arr=lines.slice(1).map(l=>{const v=l.split(dl).map(x=>x.replace(/^"|"$/g,'').trim());const o={};hd.forEach((h,i)=>o[h]=v[i]||'');return o});
+        }
+        const d=await fetch('/api/etl-evm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'etl',records:arr})}).then(x=>x.json());
+        if(d.status==='success'){
+          document.getElementById('etlStat').textContent='ETL: '+d.summary.raw+' mentah -> '+d.summary.clean+' bersih ('+d.summary.dupRemoved+' duplikat, '+d.summary.nullFixed+' null diperbaiki)';
+          document.getElementById('svgEtlHost').innerHTML=buildInlineBarSvg(
+            d.records.slice(0,8).map(x=>({label:x.kode+' '+x.nama,val:Math.max(0,x.nilai),valText:fmtId(x.nilai,1)+'%',strong:x.nilai>=25})),
+            60,'%',r=>r.val<10
+          );
+        }
+      };
+      r.readAsText(f);
+    }
+
+    function exportAnalysisCsv(){
+      if(!analysisData) return;
+      const rows=[['Kode','Nama','Platform','URL','HTTP','Latensi_Ms','OWASP','Risiko','CD_Command']];
+      analysisData.apps.forEach(a=>rows.push([a.kode,'"'+a.nama+'"',a.platform,a.url,a.httpCode,a.latencyMs,a.owasp,a.risk,'"'+a.cdCommand+'"']));
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));
+      a.download='full_analysis_ghani_super_suite.csv'; a.click();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>

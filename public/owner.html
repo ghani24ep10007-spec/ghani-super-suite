@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Command Center — Ultra-Low RAM Edition (Ghani Super-Suite)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9; --muted: #94a3b8;
+      --navy: #1E3A5F; --orange: #EA580C; --gray: #CBD5E1; --input: #020617;
+    }
+    body.light {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --text: #0f172a; --muted: #64748b;
+      --input: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 16px; }
+    .wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .card-warn { border: 2px solid var(--orange); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    h1 { font-size: 1.45rem; font-weight: 800; }
+    h2 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .sub { font-size: 0.78rem; color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .badge { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--navy); color: #fff; }
+    .badge-warn { background: var(--orange); color: #fff; }
+    .btn { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-orange { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn { padding: 8px 14px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .hidden { display: none !important; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
+    .bar-track { width: 100%; height: 18px; background: var(--input); border-radius: 6px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 6px; transition: width 0.25s ease; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+    input, select { background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.78rem; }
+    @media print { .no-print { display: none !important; } body { background: #fff; color: #000; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="card row">
+      <div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="badge">OWNER COMMAND CENTER v3.0</span>
+          <span class="badge badge-warn">ULTRA-LOW RAM (&lt;15 MB • ZERO LAG)</span>
+          <span id="syncTag" class="sub mono">Menyinkronkan...</span>
+        </div>
+        <h1>Pusat Kendali Owner — Ekosistem Rizqi Ghani Adinata</h1>
+        <p class="sub">Zero-CDN Bloat (Pure CSS &amp; SVG Knaflic) • 4 Email Terintegrasi • RBAC Vault Directory • MovaDB • RuangAPI • 36+ Proyek Lokal</p>
+      </div>
+      <div class="row no-print" style="gap:6px;">
+        <a href="/" class="btn">← Super-Suite</a>
+        <button onclick="boot()" class="btn btn-navy">↻ Sync</button>
+        <label class="btn" style="cursor:pointer;">📂 Impor CSV/JSON<input type="file" accept=".csv,.json" class="hidden" onchange="importCsv(event)" /></label>
+        <button onclick="exportCsv()" class="btn">⬇ CSV</button>
+        <button onclick="window.print()" class="btn">🖨️ PDF</button>
+        <button onclick="toggleTheme()" class="btn">🌓 Tema</button>
+      </div>
+    </header>
+
+    <!-- 4 KPI Tiles Pola Z -->
+    <section class="grid-4">
+      <div class="card"><div class="sub">Integrasi Cloud Aktif</div><div id="kInt" class="kpi-val mono">-</div><div class="sub">GitHub • Vercel • CF • Supabase • MovaDB • RuangAPI</div></div>
+      <div class="card"><div class="sub">Total Proyek E:\Server</div><div id="kProj" class="kpi-val mono">-</div><div class="sub">Terindeks otomatis dari ThinkPad</div></div>
+      <div class="card"><div class="sub">Sistem RBAC Terdokumentasi</div><div id="kRbac" class="kpi-val mono">-</div><div class="sub">Zero-Leak (Kredensial di NTFS Vault)</div></div>
+      <div class="card card-warn"><div class="sub">Identitas Email Terpadu</div><div class="kpi-val mono" style="color:var(--orange);">4 Email</div><div class="sub">Gemini AI • GitHub • Vercel • Cloudflare</div></div>
+    </section>
+
+    <!-- Navigation Tabs (Lazy Render = Hemat RAM) -->
+    <nav class="tabs no-print">
+      <button id="b-int" class="tab-btn active" onclick="openTab('int')">1. Integrasi Cloud, MovaDB &amp; RuangAPI</button>
+      <button id="b-rbac" class="tab-btn" onclick="openTab('rbac')">2. Panduan Login &amp; Matriks RBAC</button>
+      <button id="b-mail" class="tab-btn" onclick="openTab('mail')">3. Matriks 4 Email &amp; Gemini History</button>
+      <button id="b-proj" class="tab-btn" onclick="openTab('proj')">4. Indeks 36+ Proyek Lokal</button>
+    </nav>
+
+    <!-- TAB 1: INTEGRATIONS + KNAFLIC PURE BAR CHART (MULAI 0, 1 WARNA AKSEN) -->
+    <main id="t-int" class="grid-2">
+      <section class="card">
+        <span class="badge" style="margin-bottom:6px;">Grafik Knaflic Pure CSS • Mulai 0 ms</span>
+        <h2 id="latTitle">Latensi Real-Time Platform Ekosistem (ms)</h2>
+        <p class="sub" style="margin-bottom:12px;">Navy = cepat (&lt; 450 ms) • Abu-abu = stabil • <strong style="color:var(--orange);">Oranye = lambat (&gt; 800 ms) / gangguan</strong></p>
+        <div id="knaflicBars" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+
+      <section class="card">
+        <h2>Tautan Langsung Platform &amp; API Eksternal</h2>
+        <p class="sub" style="margin-bottom:12px;">Status diuji langsung dari edge Vercel (Node 22 LTS).</p>
+        <div id="intList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+    </main>
+
+    <!-- TAB 2: LOGIN GUIDE & RBAC MATRIX (ZERO-LEAK) -->
+    <main id="t-rbac" class="card hidden">
+      <h2>Panduan Login &amp; Matriks Role-Based Access Control (Seluruh WebApp)</h2>
+      <p class="sub" style="margin-bottom:12px;">Demi keamanan produksi (Zero-Leak), password asli tidak pernah disimpan di kode publik melainkan di NTFS Vault ThinkPad &amp; Vercel Environment Variables.</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>WebApp / Portal</th><th>Mekanisme Auth</th><th>Daftar Role</th><th>Lokasi Kredensial / Vault</th><th>Env Variables</th></tr></thead>
+          <tbody id="tbRbac"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- TAB 3: 4 EMAIL IDENTITIES -->
+    <main id="t-mail" class="card hidden">
+      <h2>Pemetaan 4 Akun Email (Gemini AI History • GitHub • Vercel • Cloudflare • Supabase)</h2>
+      <p class="sub" style="margin-bottom:12px;">Gunakan pemetaan ini untuk sinkronisasi history Gemini AI, OAuth Supabase, dan rotasi kuota API.</p>
+      <div id="mailGrid" class="grid-2"></div>
+    </main>
+
+    <!-- TAB 4: 36+ LOCAL PROJECTS INDEX -->
+    <main id="t-proj" class="card hidden">
+      <div class="row" style="margin-bottom:12px;">
+        <div><h2>Indeks Seluruh Proyek di E:\Server\Projects</h2><p class="sub">Dihasilkan otomatis oleh skrip PowerShell Administrator.</p></div>
+        <input id="qProj" oninput="renderProjects()" placeholder="Cari nama folder proyek..." />
+      </div>
+      <div id="projGrid" class="grid-3"></div>
+    </main>
+  </div>
+
+  <script>
+    let DATA = null;
+    function esc(v) { return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function safeUrl(u) { try { const x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.toString() : '#'; } catch { return '#'; } }
+    function toggleTheme() { document.body.classList.toggle('light'); localStorage.setItem('owner_theme', document.body.classList.contains('light') ? 'light' : 'dark'); }
+    if (localStorage.getItem('owner_theme') === 'light') document.body.classList.add('light');
+
+    function openTab(id) {
+      ['int','rbac','mail','proj'].forEach(k => {
+        document.getElementById('t-' + k).classList.toggle('hidden', k !== id);
+        document.getElementById('b-' + k).classList.toggle('active', k === id);
+      });
+    }
+
+    async function boot() {
+      document.getElementById('syncTag').textContent = 'Menyinkronkan...';
+      const d = await fetch('/api/owner-core').then(r => r.json());
+      if (d.status !== 'success') return;
+      DATA = d;
+
+      document.getElementById('syncTag').textContent = 'LIVE • ' + new Date(d.syncedAt).toLocaleTimeString('id-ID') + ' WIB';
+      document.getElementById('kInt').textContent = d.summary.integrationsOnline + ' / ' + d.summary.integrationsTotal;
+      document.getElementById('kProj').textContent = d.summary.localProjectsCount + ' Proyek';
+      document.getElementById('kRbac').textContent = d.summary.rbacSystemsCount + ' Sistem';
+
+      renderIntegrations();
+      renderRbac();
+      renderEmails();
+      renderProjects();
+    }
+
+    function renderIntegrations() {
+      const list = (DATA.integrations || []).slice().sort((a, b) => (b.ok ? b.ms : 9999) - (a.ok ? a.ms : 9999));
+      const maxMs = Math.max(100, ...list.map(x => x.ok ? x.ms : 0));
+      const fast = list.filter(x => x.ok).sort((a, b) => a.ms - b.ms)[0];
+      if (fast) document.getElementById('latTitle').textContent = fast.name + ' tercepat (' + fast.ms + ' ms) dari ' + DATA.summary.integrationsOnline + ' platform aktif';
+
+      document.getElementById('knaflicBars').innerHTML = list.map(x => {
+        const w = x.ok ? Math.max(6, Math.round((x.ms / maxMs) * 100)) : 100;
+        const col = (!x.ok || x.ms > 800) ? '#EA580C' : (x.ms < 450 ? '#1E3A5F' : '#CBD5E1');
+        return '<div><div class="row" style="font-size:0.78rem;"><strong>' + esc(x.name) + '</strong><span class="mono" style="font-weight:700;color:' + ((!x.ok || x.ms > 800) ? '#EA580C' : 'inherit') + '">' + (x.ok ? (x.ms + ' ms (HTTP ' + x.http + ')') : 'CEK / OFFLINE') + '</span></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:' + col + ';"></div></div></div>';
+      }).join('');
+
+      document.getElementById('intList').innerHTML = (DATA.integrations || []).map(x =>
+        '<div class="row" style="padding:10px;border:1px solid var(--border);border-radius:10px;">' +
+          '<div><div style="font-weight:800;font-size:0.82rem;">' + esc(x.name) + '</div><div class="sub mono">' + esc(x.category) + ' • ' + esc(x.url) + '</div></div>' +
+          '<a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer" class="btn ' + (x.ok ? 'btn-navy' : 'btn-orange') + '">Buka ↗</a></div>'
+      ).join('');
+    }
+
+    function renderRbac() {
+      document.getElementById('tbRbac').innerHTML = (DATA.rbacDirectory || []).map(r =>
+        '<tr><td><strong>' + esc(r.webapp) + '</strong></td><td>' + esc(r.auth) + '</td><td><span class="badge">' + esc(r.roles) + '</span></td><td class="mono" style="font-size:0.7rem;">' + esc(r.vault) + '</td><td class="mono" style="font-size:0.7rem;">' + esc(r.env) + '</td></tr>'
+      ).join('');
+    }
+
+    function renderEmails() {
+      document.getElementById('mailGrid').innerHTML = (DATA.emails || []).map((e, i) =>
+        '<div class="card"><span class="badge">AKUN #' + (i + 1) + '</span><h3 style="margin-top:8px;font-size:0.95rem;word-break:break-all;">' + esc(e.email) + '</h3>' +
+        '<p class="sub" style="margin:4px 0 8px;">' + esc(e.role) + '</p>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + (e.platforms || []).map(p => '<span class="btn" style="padding:3px 8px;font-size:0.68rem;">' + esc(p) + '</span>').join('') + '</div></div>'
+      ).join('');
+    }
+
+    function renderProjects() {
+      const q = (document.getElementById('qProj').value || '').toLowerCase().trim();
+      const arr = ((DATA && DATA.localProjects) || []).filter(p => p.folder.toLowerCase().includes(q));
+      document.getElementById('projGrid').innerHTML = arr.map(p =>
+        '<div style="padding:10px;border:1px solid var(--border);border-radius:10px;">' +
+          '<div style="font-weight:800;font-size:0.82rem;">📁 ' + esc(p.folder) + '</div>' +
+          '<div class="sub mono" style="margin-top:4px;">API: ' + (p.hasApi ? 'Ya' : 'Tidak') + ' • Git: ' + (p.hasGit ? 'Ya' : 'Tidak') + '</div></div>'
+      ).join('');
+    }
+
+    function importCsv(ev) {
+      const f = ev.target.files[0]; if (!f || !DATA) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const txt = String(r.result);
+          const rows = f.name.endsWith('.json') ? JSON.parse(txt) : txt.split(/\r?\n/).filter(l => l.trim()).slice(1).map(l => {
+            const d = l.includes(';') ? ';' : ','; const c = l.split(d);
+            return { folder: c[0] || 'impor-projek', hasApi: true, hasGit: true };
+          });
+          DATA.localProjects = rows.concat(DATA.localProjects || []);
+          document.getElementById('kProj').textContent = DATA.localProjects.length + ' Proyek';
+          renderProjects();
+          openTab('proj');
+        } catch (err) { alert('Gagal impor: ' + err.message); }
+      };
+      r.readAsText(f);
+    }
+
+    function exportCsv() {
+      if (!DATA) return;
+      const rows = [['Platform','Kategori','URL','HTTP','Latensi_Ms','Status']];
+      (DATA.integrations || []).forEach(x => rows.push(['"' + x.name + '"', '"' + x.category + '"', x.url, x.http, x.ms, x.ok ? 'LIVE' : 'CEK']));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'owner_ecosystem_audit.csv';
+      a.click();
+    }
+
+    boot();
+  </script>
+</body>
+</html>

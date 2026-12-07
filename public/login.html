@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Peran Terisolasi - Ghani Super Suite</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Segoe UI,system-ui,sans-serif;background:#060913;color:#f8fafc}
+  .box{width:100%;max-width:440px;background:#0f172a;border:1px solid #1e293b;border-top:4px solid var(--c,#38bdf8);border-radius:16px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);color:var(--c,#38bdf8)}
+  h1{margin:10px 0 6px;font-size:22px}
+  .desc{font-size:13px;color:#94a3b8;margin:0 0 18px;line-height:1.5}
+  label{display:block;font-size:12px;color:#cbd5e1;margin:10px 0 4px}
+  input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;font-size:14px}
+  button{width:100%;margin-top:16px;padding:12px;border:none;border-radius:10px;background:var(--c,#38bdf8);color:#030712;font-weight:800;font-size:14px;cursor:pointer}
+  .msg{margin-top:12px;padding:10px;border-radius:10px;font-size:12.5px;display:none}
+  .msg.err{display:block;background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fca5a5}
+  .back{display:block;text-align:center;margin-top:16px;font-size:12.5px;color:#94a3b8;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box" id="card">
+  <span class="badge" id="roleBadge">MEMUAT PINTU PERAN...</span>
+  <h1 id="portalTitle">Autentikasi Peran</h1>
+  <p class="desc" id="portalSummary">Memverifikasi konfigurasi gerbang RBAC...</p>
+  <form id="loginForm">
+    <label for="email">Email Akun Peran</label>
+    <input id="email" type="email" required autocomplete="username">
+    <label for="password">Kata Sandi</label>
+    <input id="password" type="password" required autocomplete="current-password">
+    <button type="submit" id="btnSubmit">Masuk ke Workspace Terisolasi</button>
+  </form>
+  <div id="errBox" class="msg"></div>
+  <a class="back" href="/">← Kembali ke Pemilihan 7 Pintu Peran</a>
+</div>
+<script>
+const slug = location.pathname.replace(/^\/login\//, '').replace(/\/+$/, '').toLowerCase();
+const errBox = document.getElementById('errBox');
+function showErr(t){ errBox.className = 'msg err'; errBox.textContent = t; }
+
+async function loadPortal(){
+  const r = await fetch('/api/auth?action=portal-info&role=' + encodeURIComponent(slug));
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.ok) { showErr('Pintu peran tidak ditemukan.'); return; }
+  const p = d.portal;
+  document.documentElement.style.setProperty('--c', p.accent);
+  document.getElementById('roleBadge').textContent = p.roleId + ' • ' + p.loginPath;
+  document.getElementById('portalTitle').textContent = 'Login ' + p.label;
+  document.getElementById('portalSummary').textContent = p.summary + ' -> Target: ' + p.dashboardPath;
+  document.getElementById('email').placeholder = p.emailHint;
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errBox.style.display = 'none';
+  const r = await fetch('/api/auth?action=login', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value,
+      portalRole: slug
+    })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.ok) {
+    showErr('[HTTP ' + r.status + '] ' + (d.message || d.error || 'Login ditolak.'));
+    return;
+  }
+  location.href = d.redirectTo;
+});
+
+loadPortal();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Portal Layanan Klien & Estimator - Ghani Jasa Secsion</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:linear-gradient(180deg,#ecfeff,#f8fafc);color:#134e4a;padding:24px;min-height:100vh}.wrap{max-width:1080px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #99f6e4;border-radius:16px;padding:18px 22px;box-shadow:0 8px 24px rgba(15,118,110,.08);flex-wrap:wrap;gap:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}.card{background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(15,118,110,.06);margin-bottom:16px}select{width:100%;padding:10px;border-radius:10px;border:1px solid #5eead4;margin:8px 0 12px;font-size:14px}a.wa{display:inline-block;margin-top:10px;padding:11px 16px;border-radius:10px;background:#0d9488;color:#fff;text-decoration:none;font-weight:700}button{padding:9px 15px;border-radius:10px;border:0;background:#dc2626;color:#fff;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="wrap">
+  <div class="top"><div><strong style="color:#0f766e;font-size:20px">USER PORTAL | Layanan Resmi &amp; Estimator Paket</strong><div id="who" style="font-size:12.5px;color:#0f766e;margin-top:4px"></div></div><button id="btnLogout">Logout Slot User</button></div>
+  <div class="card">
+    <h3 style="margin-top:0">Estimator Paket Interaktif (Langsung Kirim ke WhatsApp 0895-6226-68417)</h3>
+    <label><strong>Pilih Paket Utama:</strong></label>
+    <select id="pkgSel"></select>
+    <div id="addonBox" style="display:grid;gap:6px;margin:10px 0"></div>
+    <div id="estOut" style="padding:12px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;font-weight:700;line-height:1.6"></div>
+    <a id="waOrderBtn" class="wa" target="_blank" href="https://wa.me/62895622668417">Kirim Penawaran ini ke WhatsApp -&gt;</a>
+  </div>
+  <div class="grid" id="pkgs"></div>
+  <div class="card"><h3>WebApp Publik &amp; Demo yang Dapat Anda Akses</h3><div id="links"></div></div>
+</div>
+<script type="module">
+import { bootIsolatedDashboard, fmtIdr } from '/assets/guard.js';
+bootIsolatedDashboard('client', (u, w) => {
+  document.getElementById('who').textContent = u.name + ' (' + u.dept + ') | ' + u.email;
+  document.getElementById('pkgs').innerHTML = w.packages.map(p => '<div class="card"><h3>' + p.name + '</h3><div style="font-size:21px;font-weight:800;color:#0d9488">' + fmtIdr(p.priceIdr) + '</div><p style="color:#475569">Estimasi: ' + p.eta + '</p></div>').join('');
+  document.getElementById('links').innerHTML = w.apps.map(a => '<a class="wa" style="margin-right:8px" target="_blank" href="' + a.url + '">' + a.name + '</a>').join('');
+
+  const sel = document.getElementById('pkgSel');
+  sel.innerHTML = w.packages.map(p => '<option value="' + p.id + '">' + p.name + ' (' + fmtIdr(p.priceIdr) + ')</option>').join('');
+  const ab = document.getElementById('addonBox');
+  ab.innerHTML = (w.addons || []).map(ad => '<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" value="' + ad.id + '"><span>' + ad.name + ' (+' + fmtIdr(ad.priceIdr) + ')</span></label>').join('');
+
+  function recalc() {
+    const pkg = w.packages.find(p => p.id === sel.value) || w.packages[0];
+    const picked = [...ab.querySelectorAll('input:checked')].map(el => w.addons.find(a => a.id === el.value)).filter(Boolean);
+    const total = pkg.priceIdr + picked.reduce((acc, x) => acc + x.priceIdr, 0);
+    const dp = Math.round(total * 0.5);
+    document.getElementById('estOut').textContent = 'Total Estimasi: ' + fmtIdr(total) + ' | DP 50% Awal: ' + fmtIdr(dp) + ' | Estimasi Waktu: ' + pkg.eta;
+    const msg = `Halo Rizqi Ghani, saya ${u.name} (${u.email}) ingin memesan paket "${pkg.name}"` +
+      (picked.length ? ` + Add-on: ${picked.map(x => x.name).join(', ')}` : '') +
+      `. Estimasi total ${fmtIdr(total)} (DP 50%: ${fmtIdr(dp)}).`;
+    document.getElementById('waOrderBtn').href = w.whatsapp + '?text=' + encodeURIComponent(msg);
+  }
+  sel.addEventListener('change', recalc);
+  ab.addEventListener('change', recalc);
+  recalc();
+});
+</script></body></html>

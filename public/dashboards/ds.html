@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Data Science Quantitative Lab</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#0d0818;color:#f5f3ff;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #7c3aed;padding-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}.card{background:#18102b;border:1px solid #6d28d9;border-radius:12px;padding:16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #3b0764;text-align:left}a.lnk{display:inline-block;margin:8px 8px 0 0;padding:8px 12px;border-radius:8px;background:#a78bfa;color:#1e1b4b;text-decoration:none;font-weight:700}button{padding:8px 14px;border-radius:8px;border:0;background:#ef4444;color:#fff;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#c4b5fd;font-size:20px">DATA SCIENTIST • Quantitative Research Lab</strong><div id="who" style="font-size:12px;color:#ddd6fe"></div></div><button id="btnLogout">Logout DS</button></div>
+<div class="grid" id="stats"></div>
+<div class="card"><h3>Dataset Emiten Snapshot (CRISP-DM Ready)</h3><table><thead><tr><th>Ticker</th><th>Emiten</th><th>Sektor</th><th>Harga</th><th>Delta</th></tr></thead><tbody id="eq"></tbody></table></div>
+<div class="card"><h3>Riset &amp; Notebook Hub</h3><div id="apps"></div></div>
+<script type="module">
+import { bootIsolatedDashboard, fmtPct } from '/dashboards/guard.js';
+bootIsolatedDashboard('ds', (u, w) => {
+  document.getElementById('who').textContent = u.email + ' (' + u.roleId + ')';
+  const q = w.quantSummary;
+  document.getElementById('stats').innerHTML =
+    '<div class="card"><small>Equal-Weighted Mean</small><h2>' + fmtPct(q.equalWeightedMeanPct) + '</h2></div>' +
+    '<div class="card"><small>Market Breadth</small><h2>' + q.advancers + '/' + q.sampleSize + ' (' + q.breadthPct.toFixed(2).replace('.',',') + '%)</h2></div>' +
+    '<div class="card"><small>Spread Perbankan</small><h2>' + q.bankIntraSpreadBps + ' bps</h2></div>';
+  document.getElementById('eq').innerHTML = w.equities.map(e => '<tr><td><strong>' + e.ticker + '</strong></td><td>' + e.name + '</td><td>' + e.sector + '</td><td>' + e.price.toLocaleString('id-ID') + '</td><td>' + fmtPct(e.changePct) + '</td></tr>').join('');
+  document.getElementById('apps').innerHTML = w.apps.map(a => '<a class="lnk" target="_blank" href="' + a.url + '">' + a.name + ' →</a>').join('');
+});
+</script></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CFO Treasury & FX Desk v15.0</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#111318;color:#f8fafc;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ca8a04;padding-bottom:14px;flex-wrap:wrap;gap:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0}.card{background:#1b1f2a;border:1px solid #475569;border-radius:12px;padding:16px}input{width:100%;padding:10px;border-radius:8px;border:1px solid #64748b;background:#0f172a;color:#fff;margin-top:6px;box-sizing:border-box}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #334155;text-align:left}a.lnk{display:inline-block;margin:8px 8px 0 0;padding:8px 12px;border-radius:8px;background:#eab308;color:#111827;text-decoration:none;font-weight:700}button{padding:8px 14px;border-radius:8px;border:0;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#facc15;font-size:20px">ADMIN CFO | Treasury &amp; FX Stress-Test v15.0</strong><div id="who" style="font-size:12px;color:#cbd5e1"></div></div><div><button style="background:#eab308;color:#111827;margin-right:8px" id="btnRefreshFx">Ambil Kurs Live</button><button style="background:#ef4444;color:#fff" id="btnLogout">Logout Slot CFO</button></div></div>
+<div class="grid">
+  <div class="card"><h3>Simulator Beban Cloud USD/IDR &amp; Cashflow</h3><div id="fxRate" style="color:#facc15;font-weight:700"></div><label>Estimasi Langganan VPS/SaaS Asing (USD/bulan)</label><input id="usdInput" type="number" value="50" min="1"><label>Nilai Proyek Klien (IDR) untuk Split DP 50% + PPN 11%</label><input id="projIdr" type="number" value="6500000" min="0"><p id="fxOut" style="font-size:14px;font-weight:700;margin-top:12px;line-height:1.6"></p><div id="apps"></div></div>
+  <div class="card"><h3>Divergensi Sektor Perbankan IDX (Spread 567 bps)</h3><table><thead><tr><th>Emiten</th><th>Harga (IDR)</th><th>Delta</th></tr></thead><tbody id="banks"></tbody></table></div>
+</div>
+<script type="module">
+import { bootIsolatedDashboard, fmtIdr, fmtPct } from '/assets/guard.js';
+import { mountCommandPalette } from '/assets/suite-modules.js';
+let activeFx = 18413.09;
+function recalc() {
+  const usd = Number(document.getElementById('usdInput').value || 0);
+  const prj = Number(document.getElementById('projIdr').value || 0);
+  const mo = usd * activeFx;
+  const ppn = prj * 0.11;
+  const grand = prj + ppn;
+  document.getElementById('fxOut').innerHTML =
+    'Beban VPS Asing: ' + fmtIdr(mo) + '/bln (' + fmtIdr(mo * 12) + '/thn)<br>' +
+    'Tagihan Proyek (+PPN 11%): ' + fmtIdr(grand) + ' | DP 50%: ' + fmtIdr(grand / 2);
+}
+bootIsolatedDashboard('cfo', (u, w) => {
+  document.getElementById('who').textContent = u.name + ' | ' + u.email;
+  activeFx = w.usdIdr;
+  document.getElementById('fxRate').textContent = 'Spot Baseline: ' + fmtIdr(activeFx) + ' / USD';
+  document.getElementById('usdInput').addEventListener('input', recalc);
+  document.getElementById('projIdr').addEventListener('input', recalc);
+  recalc();
+  document.getElementById('banks').innerHTML = w.bankingSector.map(b => '<tr><td><strong>' + b.ticker + '</strong><br><small>' + b.name + '</small></td><td>' + b.price.toLocaleString('id-ID') + '</td><td>' + fmtPct(b.changePct) + '</td></tr>').join('');
+  document.getElementById('apps').innerHTML = w.apps.map(a => '<a class="lnk" target="_blank" href="' + a.url + '">' + a.name + '</a>').join('');
+  mountCommandPalette(w.apps, [], u.allowedWorkspaces || []);
+  document.getElementById('btnRefreshFx').addEventListener('click', async () => {
+    const r = await fetch('/api/market?live=1', { credentials: 'include' });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) { activeFx = d.fx.usdIdr; document.getElementById('fxRate').textContent = 'Spot (' + d.fx.source + '): ' + fmtIdr(activeFx) + ' / USD'; recalc(); }
+  });
+});
+</script></body></html>

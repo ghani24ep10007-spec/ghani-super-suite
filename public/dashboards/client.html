@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Client Showcase Portal - Ghani Jasa Secsion</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#f0fdfa;color:#134e4a;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #99f6e4;padding-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}.card{background:#fff;border:1px solid #ccfbf1;border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(15,118,110,.08)}a.wa{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:10px;background:#0d9488;color:#fff;text-decoration:none;font-weight:700}button{padding:8px 14px;border-radius:8px;border:0;background:#dc2626;color:#fff;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#0f766e;font-size:20px">CLIENT PORTAL • Katalog Layanan Resmi</strong><div id="who" style="font-size:12px;color:#0f766e"></div></div><button id="btnLogout">Logout Klien</button></div>
+<div class="grid" id="pkgs"></div>
+<div class="card"><h3>Demo &amp; Portofolio Publik</h3><div id="links"></div></div>
+<script type="module">
+import { bootIsolatedDashboard, fmtIdr } from '/dashboards/guard.js';
+bootIsolatedDashboard('client', (u, w) => {
+  document.getElementById('who').textContent = u.email + ' (Akses Terbatas Klien - Data Internal Terblokir)';
+  document.getElementById('pkgs').innerHTML = w.packages.map(p => '<div class="card"><h3>' + p.name + '</h3><div style="font-size:20px;font-weight:800;color:#0d9488">' + fmtIdr(p.priceIdr) + '</div><p>Estimasi: ' + p.eta + '</p><a class="wa" target="_blank" href="' + w.whatsapp + '">Pesan via WhatsApp →</a></div>').join('');
+  document.getElementById('links').innerHTML = w.publicApps.map(a => '<a class="wa" style="margin-right:8px" target="_blank" href="' + a.url + '">' + a.name + '</a>').join('');
+});
+</script></body></html>

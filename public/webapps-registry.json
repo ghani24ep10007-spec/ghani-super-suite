@@ -1,29 +1,191 @@
 [
-  { "kode": "enterprise", "nama": "Ghani Enterprise Hub v2.0",          "klaster": "Command Center",       "tipe": ".vercel.app", "url": "https://ghani-enterprise-hub.vercel.app/" },
-  { "kode": "super-suite","nama": "Ghani Super-Suite v2.0",             "klaster": "Command Center",       "tipe": ".vercel.app", "url": "https://ghani-super-suite.vercel.app/" },
-  { "kode": "aset",       "nama": "SIM-ASET UNUGHA & WebCraft",         "klaster": "Bisnis & Kampus",      "tipe": ".my.id",      "url": "https://app.syifanur.my.id/" },
-  { "kode": "jasa-v",     "nama": "Ghani Jasa Secsion (Vercel)",        "klaster": "Bisnis & Kampus",      "tipe": ".vercel.app", "url": "https://ghani-jasa-secsion.vercel.app/" },
-  { "kode": "jasa-gh",    "nama": "Ghani Jasa Secsion (GitHub)",        "klaster": "Bisnis & Kampus",      "tipe": ".github.io",  "url": "https://ghanisyifanur-analisis.github.io/ghani-jasa-secsion/" },
-  { "kode": "smkype",     "nama": "Portal SMK YPE Sampang",             "klaster": "Bisnis & Kampus",      "tipe": ".my.id",      "url": "https://smkype.abifernterm.my.id/" },
-  { "kode": "kasir",      "nama": "Kasir UMKM POS",                     "klaster": "Bisnis & Kampus",      "tipe": ".my.id",      "url": "https://kasir.syifanur.my.id/" },
-  { "kode": "invoice",    "nama": "Invoice Pro PDF",                    "klaster": "Bisnis & Kampus",      "tipe": ".my.id",      "url": "https://invoice.syifanur.my.id/" },
-  { "kode": "promo",      "nama": "Promo Industri Portal",              "klaster": "Bisnis & Kampus",      "tipe": ".pages.dev",  "url": "https://promo-industri.pages.dev/" },
-  { "kode": "global",     "nama": "Global Intel Hub v5",                "klaster": "Data & Intelijen",     "tipe": ".vercel.app", "url": "https://global-intel-webapp.vercel.app/" },
-  { "kode": "corp",       "nama": "CorpIntel Hub (PT Riil)",            "klaster": "Data & Intelijen",     "tipe": ".vercel.app", "url": "https://corp-intel-hub.vercel.app/" },
-  { "kode": "corp-etl",   "nama": "CorpData ETL Processor",             "klaster": "Data & Intelijen",     "tipe": ".vercel.app", "url": "https://corp-data-processor.vercel.app/" },
-  { "kode": "msft-exec",  "nama": "Executive MSFT & PMBOK EVM",         "klaster": "Data & Intelijen",     "tipe": ".vercel.app", "url": "https://msft-exec-pmbok-hub.vercel.app/" },
-  { "kode": "kaggle",     "nama": "Data Science Kaggle Hub",            "klaster": "Data & Intelijen",     "tipe": ".pages.dev",  "url": "https://ds-kaggle.pages.dev/" },
-  { "kode": "sinta-web",  "nama": "Riset SINTA Hub",                    "klaster": "Data & Intelijen",     "tipe": ".pages.dev",  "url": "https://riset-sinta.pages.dev/" },
-  { "kode": "pms",        "nama": "Buku PMS (Project Management)",      "klaster": "Data & Intelijen",     "tipe": ".pages.dev",  "url": "https://buku-pms.pages.dev/" },
-  { "kode": "wa-ai",      "nama": "WA-AI Super Failover Hub",           "klaster": "AI & Otomasi",         "tipe": ".vercel.app", "url": "https://wa-ai-super-hub.vercel.app/" },
-  { "kode": "prompt-eng", "nama": "Prompt Engineer Studio",             "klaster": "AI & Otomasi",         "tipe": ".vercel.app", "url": "https://prompt-engineer-hub.vercel.app/" },
-  { "kode": "faqih-gw",   "nama": "Portal Gateway Telemetry",           "klaster": "Utilitas & Jaringan",  "tipe": ".vercel.app", "url": "https://faqih-gateway-hub.vercel.app/" },
-  { "kode": "wifi",       "nama": "Wi-Fi Netralizer Pro",               "klaster": "Utilitas & Jaringan",  "tipe": ".vercel.app", "url": "https://ghani-wifi-netralizer.vercel.app/" },
-  { "kode": "wifiguard",  "nama": "Wi-Fi Guard Monitor",                "klaster": "Utilitas & Jaringan",  "tipe": ".my.id",      "url": "https://wifi.ghanisyifa.my.id/" },
-  { "kode": "tools",      "nama": "Dev Tools Hub 3-in-1",               "klaster": "Utilitas & Jaringan",  "tipe": ".my.id",      "url": "https://tools.ghanisyifa.my.id/" },
-  { "kode": "porto",      "nama": "Portofolio Rizqi Ghani",             "klaster": "Portofolio & Personal","tipe": ".my.id",      "url": "https://rizqighaniadinata.my.id/" },
-  { "kode": "link",       "nama": "Master Bio-Link Hub",                "klaster": "Portofolio & Personal","tipe": ".my.id",      "url": "https://link.rizqighaniadinata.my.id/" },
-  { "kode": "syifa",      "nama": "Portal Utama Syifa Nur",             "klaster": "Portofolio & Personal","tipe": ".my.id",      "url": "https://syifanur.my.id/" },
-  { "kode": "selamanya",  "nama": "Untuk Syifa Interaktif",             "klaster": "Portofolio & Personal","tipe": ".my.id",      "url": "https://selamanya.syifanur.my.id/" },
-  { "kode": "javaina",    "nama": "Domain JavaIna",                     "klaster": "Sandbox & Domain",     "tipe": ".my.id",      "url": "https://javaina.my.id/" }
+    {
+        "kode":  "enterprise",
+        "nama":  "Ghani Enterprise Hub v2.0",
+        "klaster":  "Command Center",
+        "tipe":  ".vercel.app",
+        "url":  "https://ghani-enterprise-hub.vercel.app/"
+    },
+    {
+        "kode":  "super-suite",
+        "nama":  "Ghani Super-Suite v2.0",
+        "klaster":  "Command Center",
+        "tipe":  ".vercel.app",
+        "url":  "https://ghani-super-suite.vercel.app/"
+    },
+    {
+        "kode":  "aset",
+        "nama":  "SIM-ASET UNUGHA \u0026 WebCraft",
+        "klaster":  "Bisnis \u0026 Kampus",
+        "tipe":  ".my.id",
+        "url":  "https://app.syifanur.my.id/"
+    },
+    {
+        "kode":  "jasa-v",
+        "nama":  "Ghani Jasa Secsion (Vercel)",
+        "klaster":  "Bisnis \u0026 Kampus",
+        "tipe":  ".vercel.app",
+        "url":  "https://ghani-jasa-secsion.vercel.app/"
+    },
+    {
+        "kode":  "jasa-gh",
+        "nama":  "Ghani Jasa Secsion (GitHub)",
+        "klaster":  "Bisnis \u0026 Kampus",
+        "tipe":  ".pages.dev",
+        "url":  "https://ghani-jasa-secsion.pages.dev/"
+    },
+    {
+        "kode":  "smkype",
+        "nama":  "Portal SMK YPE Sampang",
+        "klaster":  "Bisnis \u0026 Kampus",
+        "tipe":  ".my.id",
+        "url":  "https://smkype.abifernterm.my.id/"
+    },
+    {
+        "kode":  "kasir",
+        "nama":  "Kasir UMKM POS",
+        "klaster":  "Bisnis \u0026 Kampus",
+        "tipe":  ".my.id",
+        "url":  "https://kasir.syifanur.my.id/"
+    },
+    {
+        "kode":  "invoice",
+        "nama":  "Invoice Pro PDF",
+        "klaster":  "Bisnis \u0026 Kampus",
+        "tipe":  ".my.id",
+        "url":  "https://invoice.syifanur.my.id/"
+    },
+    {
+        "kode":  "promo",
+        "nama":  "Promo Industri Portal",
+        "klaster":  "Bisnis \u0026 Kampus",
+        "tipe":  ".pages.dev",
+        "url":  "https://promo-industri.pages.dev/"
+    },
+    {
+        "kode":  "global",
+        "nama":  "Global Intel Hub v5",
+        "klaster":  "Data \u0026 Intelijen",
+        "tipe":  ".vercel.app",
+        "url":  "https://global-intel-webapp.vercel.app/"
+    },
+    {
+        "kode":  "corp",
+        "nama":  "CorpIntel Hub (PT Riil)",
+        "klaster":  "Data \u0026 Intelijen",
+        "tipe":  ".vercel.app",
+        "url":  "https://corp-intel-hub.vercel.app/"
+    },
+    {
+        "kode":  "corp-etl",
+        "nama":  "CorpData ETL Processor",
+        "klaster":  "Data \u0026 Intelijen",
+        "tipe":  ".vercel.app",
+        "url":  "https://corp-data-processor.vercel.app/"
+    },
+    {
+        "kode":  "msft-exec",
+        "nama":  "Executive MSFT \u0026 PMBOK EVM",
+        "klaster":  "Data \u0026 Intelijen",
+        "tipe":  ".vercel.app",
+        "url":  "https://msft-exec-pmbok-hub.vercel.app/"
+    },
+    {
+        "kode":  "kaggle",
+        "nama":  "Data Science Kaggle Hub",
+        "klaster":  "Data \u0026 Intelijen",
+        "tipe":  ".pages.dev",
+        "url":  "https://ds-kaggle.pages.dev/"
+    },
+    {
+        "kode":  "sinta-web",
+        "nama":  "Riset SINTA Hub",
+        "klaster":  "Data \u0026 Intelijen",
+        "tipe":  ".pages.dev",
+        "url":  "https://riset-sinta.pages.dev/"
+    },
+    {
+        "kode":  "pms",
+        "nama":  "Buku PMS (Project Management)",
+        "klaster":  "Data \u0026 Intelijen",
+        "tipe":  ".pages.dev",
+        "url":  "https://buku-pms.pages.dev/"
+    },
+    {
+        "kode":  "wa-ai",
+        "nama":  "WA-AI Super Failover Hub",
+        "klaster":  "AI \u0026 Otomasi",
+        "tipe":  ".vercel.app",
+        "url":  "https://wa-ai-super-hub.vercel.app/"
+    },
+    {
+        "kode":  "prompt-eng",
+        "nama":  "Prompt Engineer Studio",
+        "klaster":  "AI \u0026 Otomasi",
+        "tipe":  ".vercel.app",
+        "url":  "https://prompt-engineer-hub.vercel.app/"
+    },
+    {
+        "kode":  "faqih-gw",
+        "nama":  "Portal Gateway Telemetry",
+        "klaster":  "Utilitas \u0026 Jaringan",
+        "tipe":  ".vercel.app",
+        "url":  "https://faqih-gateway-hub.vercel.app/"
+    },
+    {
+        "kode":  "wifi",
+        "nama":  "Wi-Fi Netralizer Pro",
+        "klaster":  "Utilitas \u0026 Jaringan",
+        "tipe":  ".vercel.app",
+        "url":  "https://ghani-wifi-netralizer.vercel.app/"
+    },
+    {
+        "kode":  "wifiguard",
+        "nama":  "Wi-Fi Guard Monitor",
+        "klaster":  "Utilitas \u0026 Jaringan",
+        "tipe":  ".my.id",
+        "url":  "https://wifi.ghanisyifa.my.id/"
+    },
+    {
+        "kode":  "tools",
+        "nama":  "Dev Tools Hub 3-in-1",
+        "klaster":  "Utilitas \u0026 Jaringan",
+        "tipe":  ".my.id",
+        "url":  "https://tools.ghanisyifa.my.id/"
+    },
+    {
+        "kode":  "porto",
+        "nama":  "Portofolio Rizqi Ghani",
+        "klaster":  "Portofolio \u0026 Personal",
+        "tipe":  ".my.id",
+        "url":  "https://rizqighaniadinata.my.id/"
+    },
+    {
+        "kode":  "link",
+        "nama":  "Master Bio-Link Hub",
+        "klaster":  "Portofolio \u0026 Personal",
+        "tipe":  ".my.id",
+        "url":  "https://link.rizqighaniadinata.my.id/"
+    },
+    {
+        "kode":  "syifa",
+        "nama":  "Portal Utama Syifa Nur",
+        "klaster":  "Portofolio \u0026 Personal",
+        "tipe":  ".my.id",
+        "url":  "https://syifanur.my.id/"
+    },
+    {
+        "kode":  "selamanya",
+        "nama":  "Untuk Syifa Interaktif",
+        "klaster":  "Portofolio \u0026 Personal",
+        "tipe":  ".my.id",
+        "url":  "https://selamanya.syifanur.my.id/"
+    },
+    {
+        "kode":  "javaina",
+        "nama":  "Domain JavaIna",
+        "klaster":  "Sandbox \u0026 Domain",
+        "tipe":  ".my.id",
+        "url":  "https://javaina.my.id/"
+    }
 ]

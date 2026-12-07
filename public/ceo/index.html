@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CEO Executive Strategy Room v15.0</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#090d1b;color:#fefce8;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #854d0e;padding-bottom:14px;flex-wrap:wrap;gap:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}.card{background:#12182d;border:1px solid #a16207;border-radius:12px;padding:16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #334155;text-align:left}a.lnk{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:8px;background:#f59e0b;color:#1c1917;text-decoration:none;font-weight:700}button{padding:8px 14px;border-radius:8px;border:0;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#fbbf24;font-size:20px">ADMIN CEO | Executive Strategy Room v15.0</strong><div id="who" style="font-size:12px;color:#fde68a"></div></div><div><button style="background:#38bdf8;color:#082f49;margin-right:8px" id="btnPal">Ctrl+K</button><button style="background:#ef4444;color:#fff" id="btnLogout">Logout Slot CEO</button></div></div>
+<div class="grid" id="sectors"></div>
+<div class="card"><h3>Visualisasi SVG Rotasi Sektor IDX</h3><div id="svgBox"></div></div>
+<div class="grid"><div class="card"><h3>Top Outperformers vs Laggards IDX</h3><table><thead><tr><th>Ticker</th><th>Sektor</th><th>Harga</th><th>Harian</th></tr></thead><tbody id="movers"></tbody></table></div><div class="card"><h3>Peta Keputusan Q1-Q4</h3><div id="qmap"></div></div></div>
+<div class="card"><h3>Portal Bisnis Terotorisasi</h3><div id="apps"></div></div>
+<script type="module">
+import { bootIsolatedDashboard, fmtPct } from '/assets/guard.js';
+import { mountCommandPalette, renderSectorSvgChart } from '/assets/suite-modules.js';
+bootIsolatedDashboard('ceo', (u, w) => {
+  document.getElementById('who').textContent = u.name + ' | ' + u.email;
+  document.getElementById('sectors').innerHTML = w.sectorAverages.map(s => '<div class="card"><small>' + s.sector + '</small><h2>' + fmtPct(s.avgChangePct) + '</h2><small>' + s.count + ' emiten snapshot</small></div>').join('');
+  renderSectorSvgChart(document.getElementById('svgBox'), w.sectorAverages);
+  document.getElementById('movers').innerHTML = [...w.topMovers, ...w.laggards].map(e => '<tr><td><strong>' + e.ticker + '</strong></td><td>' + e.sector + '</td><td>' + e.price.toLocaleString('id-ID') + '</td><td>' + fmtPct(e.changePct) + '</td></tr>').join('');
+  document.getElementById('qmap').innerHTML = w.roadmap.map(r => '<p><strong style="color:#fbbf24">' + r.q + ':</strong> ' + r.goal + '</p>').join('');
+  document.getElementById('apps').innerHTML = w.apps.map(a => '<a class="lnk" target="_blank" href="' + a.url + '">' + a.name + '</a>').join('');
+  mountCommandPalette(w.apps, [], u.allowedWorkspaces || []);
+  document.getElementById('btnPal').addEventListener('click', () => window.openGssPalette && window.openGssPalette());
+});
+</script></body></html>

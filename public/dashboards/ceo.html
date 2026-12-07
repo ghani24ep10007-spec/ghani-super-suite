@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CEO Executive Strategy Room</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#090d1b;color:#fefce8;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #854d0e;padding-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}.card{background:#12182d;border:1px solid #a16207;border-radius:12px;padding:16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #334155;text-align:left}button{padding:8px 14px;border-radius:8px;border:0;background:#f59e0b;color:#1c1917;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#fbbf24;font-size:20px">CEO • Executive Strategy Room</strong><div id="who" style="font-size:12px;color:#fde68a"></div></div><button id="btnLogout">Logout CEO</button></div>
+<div class="grid" id="sectors"></div>
+<div class="grid"><div class="card"><h3>Top Outperformers vs Laggards IDX</h3><table><thead><tr><th>Ticker</th><th>Sektor</th><th>Harga</th><th>Harian</th></tr></thead><tbody id="movers"></tbody></table></div><div class="card"><h3>Peta Keputusan Q1-Q4</h3><div id="qmap"></div></div></div>
+<script type="module">
+import { bootIsolatedDashboard, fmtPct } from '/dashboards/guard.js';
+bootIsolatedDashboard('ceo', (u, w) => {
+  document.getElementById('who').textContent = u.email + ' (' + u.roleId + ')';
+  document.getElementById('sectors').innerHTML = w.sectorAverages.map(s => '<div class="card"><small>' + s.sector + '</small><h2>' + fmtPct(s.avgChangePct) + '</h2><small>' + s.count + ' emiten snapshot</small></div>').join('');
+  document.getElementById('movers').innerHTML = [...w.topMovers, ...w.laggards].map(e => '<tr><td><strong>' + e.ticker + '</strong></td><td>' + e.sector + '</td><td>' + e.price.toLocaleString('id-ID') + '</td><td>' + fmtPct(e.changePct) + '</td></tr>').join('');
+  document.getElementById('qmap').innerHTML = w.roadmap.map(r => '<p><strong style="color:#fbbf24">' + r.q + ':</strong> ' + r.goal + '</p>').join('');
+});
+</script></body></html>

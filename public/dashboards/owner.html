@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Owner Sovereign Command Deck</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#040d0a;color:#ecfdf5;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #065f46;padding-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.card{background:#071b14;border:1px solid #065f46;border-radius:12px;padding:16px}a.app{display:block;padding:10px;border-radius:8px;background:#064e3b;color:#ecfdf5;text-decoration:none;margin-top:8px;font-weight:600}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #065f46;text-align:left}button{padding:8px 14px;border-radius:8px;border:0;background:#ef4444;color:#fff;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#34d399;font-size:20px">OWNER • Sovereign Command Deck</strong><div id="who" style="font-size:12px;color:#6ee7b7"></div></div><button id="btnLogout">Logout Owner</button></div>
+<div class="grid" id="kpis"></div>
+<div class="grid"><div class="card"><h3>Katalog Ekosistem WebApp</h3><div id="apps"></div></div><div class="card"><h3>Matriks Isolasi 7 Pintu RBAC</h3><table><thead><tr><th>Role ID</th><th>Login</th><th>Dashboard</th></tr></thead><tbody id="mat"></tbody></table></div></div>
+<script type="module">
+import { bootIsolatedDashboard, fmtIdr, fmtPct } from '/dashboards/guard.js';
+bootIsolatedDashboard('owner', (u, w) => {
+  document.getElementById('who').textContent = u.email + ' (' + u.roleId + ')';
+  document.getElementById('kpis').innerHTML =
+    '<div class="card"><small>Total Pintu RBAC</small><h2>' + w.metrics.activePortals + ' Terpisah</h2></div>' +
+    '<div class="card"><small>IHSG (^JKSE)</small><h2>' + w.metrics.ihsg.toLocaleString('id-ID') + ' (' + fmtPct(w.metrics.ihsgChangePct) + ')</h2></div>' +
+    '<div class="card"><small>Kurs USD/IDR</small><h2>' + fmtIdr(w.metrics.usdIdr) + '</h2></div>' +
+    '<div class="card"><small>Biaya Cloud Baseline</small><h2>Rp 0 / bln</h2></div>';
+  document.getElementById('apps').innerHTML = w.apps.map(a => '<a class="app" target="_blank" href="' + a.url + '">' + a.name + ' →</a>').join('');
+  document.getElementById('mat').innerHTML = w.roleAuditMatrix.map(m => '<tr><td>' + m.roleId + '</td><td>' + m.loginPath + '</td><td>' + m.dashboardPath + '</td></tr>').join('');
+});
+</script></body></html>

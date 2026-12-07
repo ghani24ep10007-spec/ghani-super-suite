@@ -1,0 +1,379 @@
+{
+    "generatedAt":  "2026-12-07T19:37:11+07:00",
+    "host":  "DESKTOP-9RQL6VQ",
+    "mainRoot":  "E:\\Server\\Projects",
+    "backupRoot":  "D:\\Server",
+    "archiveRoot":  "E:\\00_Arsip_Terstruktur",
+    "apps":  [
+                 {
+                     "folder":  "E:\\Server\\Projects\\ghani-super-suite",
+                     "klaster":  "Command Center",
+                     "nama":  "Ghani Super-Suite (Owner Hub)",
+                     "kode":  "super-suite",
+                     "platform":  "Vercel",
+                     "url":  "https://ghani-super-suite.vercel.app/owner"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\ghani-enterprise-hub",
+                     "klaster":  "Command Center",
+                     "nama":  "Ghani Enterprise Hub v2.0",
+                     "kode":  "enterprise",
+                     "platform":  "Vercel",
+                     "url":  "https://ghani-enterprise-hub.vercel.app/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\ghani-portal-dinamis",
+                     "klaster":  "Command Center",
+                     "nama":  "Ghani Dynamic Hub (CF Pages)",
+                     "kode":  "portal-cf",
+                     "platform":  "Cloudflare Pages",
+                     "url":  "https://ghani-portal-dinamis.pages.dev/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\barcode-instansi-pro",
+                     "klaster":  "Bisnis \u0026 Kampus",
+                     "nama":  "BarcodeInstansi Pro (Next.js)",
+                     "kode":  "barcode-pro",
+                     "platform":  "Cloudflare Pages",
+                     "url":  "https://barcode-instansi-pro.pages.dev/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\sim-aset-unugha",
+                     "klaster":  "Bisnis \u0026 Kampus",
+                     "nama":  "SIM-ASET UNUGHA \u0026 WebCraft",
+                     "kode":  "aset",
+                     "platform":  ".my.id",
+                     "url":  "https://app.syifanur.my.id/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\smkype-webapp",
+                     "klaster":  "Bisnis \u0026 Kampus",
+                     "nama":  "Portal SMK YPE Sampang",
+                     "kode":  "smkype",
+                     "platform":  ".my.id",
+                     "url":  "https://smkype.abifernterm.my.id/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\global-intel-webapp",
+                     "klaster":  "Data \u0026 Intelijen",
+                     "nama":  "Global Intel Hub v5",
+                     "kode":  "global",
+                     "platform":  "Vercel",
+                     "url":  "https://global-intel-webapp.vercel.app/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\prompt-engineer-hub",
+                     "klaster":  "AI \u0026 Otomasi",
+                     "nama":  "Prompt Engineer Studio",
+                     "kode":  "prompt-eng",
+                     "platform":  "Vercel",
+                     "url":  "https://prompt-engineer-hub.vercel.app/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\wa-ai-super-hub",
+                     "klaster":  "AI \u0026 Otomasi",
+                     "nama":  "WA-AI Super Failover Hub",
+                     "kode":  "wa-ai",
+                     "platform":  "Vercel",
+                     "url":  "https://wa-ai-super-hub.vercel.app/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\untuk-syifa",
+                     "klaster":  "Portofolio \u0026 Personal",
+                     "nama":  "Selamanya Syifa Nur Aeni v3.0",
+                     "kode":  "selamanya",
+                     "platform":  ".my.id",
+                     "url":  "https://selamanya.syifanur.my.id/"
+                 },
+                 {
+                     "folder":  "E:\\Server\\Projects\\rizqighaniadinata.my.id",
+                     "klaster":  "Portofolio \u0026 Personal",
+                     "nama":  "Portofolio Rizqi Ghani",
+                     "kode":  "porto",
+                     "platform":  ".my.id",
+                     "url":  "https://rizqighaniadinata.my.id/"
+                 }
+             ],
+    "localProjects":  [
+                          {
+                              "folder":  "absen-ghani",
+                              "fullPath":  "E:\\Server\\Projects\\absen-ghani",
+                              "stack":  "Node.js App",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\absen-ghani\"",
+                              "deployCmd":  "wrangler pages deploy public --project-name absen-ghani --branch main --commit-dirty=true"
+                          },
+                          {
+                              "folder":  "barcode-instansi-pro",
+                              "fullPath":  "E:\\Server\\Projects\\barcode-instansi-pro",
+                              "stack":  "Cloudflare Pages",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\barcode-instansi-pro\"",
+                              "deployCmd":  "wrangler pages deploy dist --project-name barcode-instansi-pro --branch main --commit-dirty=true"
+                          },
+                          {
+                              "folder":  "buku-pms",
+                              "fullPath":  "E:\\Server\\Projects\\buku-pms",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\buku-pms\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "catat-keuangan",
+                              "fullPath":  "E:\\Server\\Projects\\catat-keuangan",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\catat-keuangan\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "corp-data-processor",
+                              "fullPath":  "E:\\Server\\Projects\\corp-data-processor",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\corp-data-processor\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "corp-intel-hub",
+                              "fullPath":  "E:\\Server\\Projects\\corp-intel-hub",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\corp-intel-hub\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "demo-baru",
+                              "fullPath":  "E:\\Server\\Projects\\demo-baru",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\demo-baru\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "dev-tools",
+                              "fullPath":  "E:\\Server\\Projects\\dev-tools",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\dev-tools\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "ds-kaggle",
+                              "fullPath":  "E:\\Server\\Projects\\ds-kaggle",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\ds-kaggle\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "faqih-gateway-hub",
+                              "fullPath":  "E:\\Server\\Projects\\faqih-gateway-hub",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\faqih-gateway-hub\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "ghani24ep10007-spec",
+                              "fullPath":  "E:\\Server\\Projects\\ghani24ep10007-spec",
+                              "stack":  "Static/Archive",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\ghani24ep10007-spec\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "ghani-enterprise-hub",
+                              "fullPath":  "E:\\Server\\Projects\\ghani-enterprise-hub",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\ghani-enterprise-hub\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "ghani-jasa-secsion",
+                              "fullPath":  "E:\\Server\\Projects\\ghani-jasa-secsion",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\ghani-jasa-secsion\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "ghani-portal-dinamis",
+                              "fullPath":  "E:\\Server\\Projects\\ghani-portal-dinamis",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\ghani-portal-dinamis\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "ghani-super-suite",
+                              "fullPath":  "E:\\Server\\Projects\\ghani-super-suite",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\ghani-super-suite\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "global-intel-webapp",
+                              "fullPath":  "E:\\Server\\Projects\\global-intel-webapp",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\global-intel-webapp\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "hub-link",
+                              "fullPath":  "E:\\Server\\Projects\\hub-link",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\hub-link\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "invoice-pro",
+                              "fullPath":  "E:\\Server\\Projects\\invoice-pro",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\invoice-pro\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "kasir-umkm",
+                              "fullPath":  "E:\\Server\\Projects\\kasir-umkm",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\kasir-umkm\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "msft-exec-pmbok-hub",
+                              "fullPath":  "E:\\Server\\Projects\\msft-exec-pmbok-hub",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\msft-exec-pmbok-hub\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "notebook-history-auditor",
+                              "fullPath":  "E:\\Server\\Projects\\notebook-history-auditor",
+                              "stack":  "Node.js App",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\notebook-history-auditor\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "promo-industri",
+                              "fullPath":  "E:\\Server\\Projects\\promo-industri",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\promo-industri\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "prompt-engineer-hub",
+                              "fullPath":  "E:\\Server\\Projects\\prompt-engineer-hub",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\prompt-engineer-hub\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "riset-sinta",
+                              "fullPath":  "E:\\Server\\Projects\\riset-sinta",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\riset-sinta\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "rizqighaniadinata.my.id",
+                              "fullPath":  "E:\\Server\\Projects\\rizqighaniadinata.my.id",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\rizqighaniadinata.my.id\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "ruangapi-client",
+                              "fullPath":  "E:\\Server\\Projects\\ruangapi-client",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\ruangapi-client\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "sim-aset-unugha",
+                              "fullPath":  "E:\\Server\\Projects\\sim-aset-unugha",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\sim-aset-unugha\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "sistem-informasi-lab",
+                              "fullPath":  "E:\\Server\\Projects\\sistem-informasi-lab",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\sistem-informasi-lab\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "smkype-webapp",
+                              "fullPath":  "E:\\Server\\Projects\\smkype-webapp",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\smkype-webapp\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "untuk-syifa",
+                              "fullPath":  "E:\\Server\\Projects\\untuk-syifa",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\untuk-syifa\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "viz101-webapp",
+                              "fullPath":  "E:\\Server\\Projects\\viz101-webapp",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\viz101-webapp\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "wa-ai-super-hub",
+                              "fullPath":  "E:\\Server\\Projects\\wa-ai-super-hub",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\wa-ai-super-hub\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "web-pertama",
+                              "fullPath":  "E:\\Server\\Projects\\web-pertama",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\web-pertama\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          },
+                          {
+                              "folder":  "wifi-guard",
+                              "fullPath":  "E:\\Server\\Projects\\wifi-guard",
+                              "stack":  "Static/Archive",
+                              "hasGit":  false,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\wifi-guard\"",
+                              "deployCmd":  "git status"
+                          },
+                          {
+                              "folder":  "wifi-netralizer-webapp",
+                              "fullPath":  "E:\\Server\\Projects\\wifi-netralizer-webapp",
+                              "stack":  "Vercel Serverless",
+                              "hasGit":  true,
+                              "cdCommand":  "Set-Location \"E:\\Server\\Projects\\wifi-netralizer-webapp\"",
+                              "deployCmd":  "vercel deploy --prod --yes --force"
+                          }
+                      ]
+}

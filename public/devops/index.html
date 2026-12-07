@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DevOps Hybrid-Cloud SRE Console v15.0</title>
+<style>body{margin:0;font-family:Consolas,monospace;background:#03070b;color:#cffafe;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0891b2;padding-bottom:14px;flex-wrap:wrap;gap:8px}.card{background:#08131d;border:1px solid #155e75;border-radius:10px;padding:16px;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px;border-bottom:1px solid #164e63;text-align:left}a.lnk{display:inline-block;margin:8px 8px 0 0;padding:8px 12px;border-radius:6px;background:#06b6d4;color:#042f2e;text-decoration:none;font-weight:700}button{padding:8px 13px;border-radius:6px;border:0;font-weight:700;cursor:pointer}pre{margin:5px 0 0;padding:8px;background:#020617;color:#22d3ee;overflow-x:auto;border-radius:6px}</style>
+</head><body>
+<div class="top"><div><strong style="color:#22d3ee;font-size:18px">[ADMIN SRE] Hybrid-Cloud Operations Console v15.0</strong><div id="who" style="font-size:12px;color:#67e8f9"></div></div><div><button style="background:#06b6d4;color:#042f2e;margin-right:8px" id="btnProbe">Live Probe 18 WebApp</button><button style="background:#ef4444;color:#fff" id="btnLogout">Logout Slot SRE</button></div></div>
+<div class="card"><h3>Live HTTP Probe Matrix (18 Cloud WebApps)</h3><div id="probeMsg" style="font-size:12px;margin-bottom:8px">Klik tombol Live Probe untuk memindai seluruh endpoint produksi.</div><table><thead><tr><th>WebApp</th><th>HTTP</th><th>Latensi</th><th>URL</th></tr></thead><tbody id="probeBody"></tbody></table></div>
+<div class="card"><h3>6 Node Lokal &amp; Hybrid Inventory</h3><table><thead><tr><th>Node</th><th>Endpoint</th><th>Mode</th></tr></thead><tbody id="nodes"></tbody></table></div>
+<div class="card"><h3>PowerShell CLI Commander</h3><div id="cli"></div></div>
+<div class="card"><h3>Engineering &amp; Sandbox WebApps</h3><div id="apps"></div></div>
+<script type="module">
+import { bootIsolatedDashboard } from '/assets/guard.js';
+import { mountCommandPalette } from '/assets/suite-modules.js';
+bootIsolatedDashboard('devops', (u, w) => {
+  document.getElementById('who').textContent = u.name + ' | ' + u.email;
+  document.getElementById('nodes').innerHTML = w.nodes.map(n => '<tr><td>' + n.node + '</td><td>' + n.endpoint + '</td><td>' + n.mode + '</td></tr>').join('');
+  document.getElementById('apps').innerHTML = w.apps.map(a => '<a class="lnk" target="_blank" href="' + a.url + '">' + a.name + '</a>').join('');
+  document.getElementById('cli').innerHTML = (w.cliCommands || []).map(c => '<div style="margin-bottom:10px"><strong>[' + c.cat + '] ' + c.title + '</strong><pre>' + c.cmd + '</pre></div>').join('');
+  mountCommandPalette(w.apps, w.cliCommands || [], u.allowedWorkspaces || []);
+  document.getElementById('btnProbe').addEventListener('click', async () => {
+    document.getElementById('probeMsg').textContent = 'Memindai 18 WebApp secara paralel...';
+    const r = await fetch('/api/probe', { credentials: 'include' });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) return;
+    document.getElementById('probeMsg').textContent = 'Selesai: ' + d.summary.online + '/' + d.summary.total + ' ONLINE (avg ' + d.summary.avgLatencyMs + ' ms)';
+    document.getElementById('probeBody').innerHTML = d.results.map(x => '<tr><td>' + x.name + '</td><td style="color:' + (x.healthy ? '#34d399' : '#f87171') + '">HTTP ' + x.httpCode + '</td><td>' + x.latencyMs + ' ms</td><td>' + x.url + '</td></tr>').join('');
+  });
+});
+</script></body></html>

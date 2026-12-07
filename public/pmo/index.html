@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PMO & SIM-ASET Delivery Hub v15.0</title>
+<style>body{margin:0;font-family:Segoe UI,sans-serif;background:#091124;color:#f0f9ff;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0284c7;padding-bottom:14px}.card{background:#101c38;border:1px solid #0369a1;border-radius:12px;padding:16px;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #1e3a5f;text-align:left}a.lnk{display:inline-block;margin:8px 8px 0 0;padding:9px 13px;border-radius:8px;background:#38bdf8;color:#082f49;text-decoration:none;font-weight:700}button{padding:8px 14px;border-radius:8px;border:0;background:#ef4444;color:#fff;font-weight:700;cursor:pointer}</style>
+</head><body>
+<div class="top"><div><strong style="color:#38bdf8;font-size:20px">ADMIN PMO | Delivery &amp; SIM-ASET Control v15.0</strong><div id="who" style="font-size:12px;color:#7dd3fc"></div></div><button id="btnLogout">Logout Slot PMO</button></div>
+<div class="card"><h3>6 Tahap Siklus Hidup Aset UNUGHA</h3><table><thead><tr><th>Tahap</th><th>Proses Operasional</th><th>Status</th></tr></thead><tbody id="stages"></tbody></table></div>
+<div class="card"><h3>Checklist Delivery Proyek (Simpan Otomatis)</h3><div id="pmoQueue"></div></div>
+<div class="card"><h3>WebApp Operasional Terotorisasi</h3><div id="apps"></div></div>
+<script type="module">
+import { bootIsolatedDashboard } from '/assets/guard.js';
+import { mountCommandPalette, mountExecutionQueue } from '/assets/suite-modules.js';
+bootIsolatedDashboard('pmo', (u, w) => {
+  document.getElementById('who').textContent = u.name + ' | ' + u.email;
+  document.getElementById('stages').innerHTML = w.assetLifecycleStages.map(s => '<tr><td>#' + s.step + '</td><td>' + s.name + '</td><td><strong>' + s.status + '</strong></td></tr>').join('');
+  document.getElementById('apps').innerHTML = w.apps.map(a => '<a class="lnk" target="_blank" href="' + a.url + '">' + a.name + ' -&gt;</a>').join('');
+  mountCommandPalette(w.apps, w.cliCommands || [], u.allowedWorkspaces || []);
+  mountExecutionQueue(document.getElementById('pmoQueue'), 'gss_v15_pmo_queue');
+});
+</script></body></html>

@@ -1,0 +1,247 @@
+[
+    {
+        "folder":  "absen-ghani",
+        "hasApi":  false,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\absen-ghani"
+    },
+    {
+        "folder":  "barcode-instansi-pro",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\barcode-instansi-pro"
+    },
+    {
+        "folder":  "buku-pms",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\buku-pms"
+    },
+    {
+        "folder":  "catat-keuangan",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\catat-keuangan"
+    },
+    {
+        "folder":  "corp-data-processor",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\corp-data-processor"
+    },
+    {
+        "folder":  "corp-intel-hub",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\corp-intel-hub"
+    },
+    {
+        "folder":  "demo-baru",
+        "hasApi":  false,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\demo-baru"
+    },
+    {
+        "folder":  "dev-tools",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\dev-tools"
+    },
+    {
+        "folder":  "ds-kaggle",
+        "hasApi":  true,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\ds-kaggle"
+    },
+    {
+        "folder":  "faqih-gateway-hub",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\faqih-gateway-hub"
+    },
+    {
+        "folder":  "ghani24ep10007-spec",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\ghani24ep10007-spec"
+    },
+    {
+        "folder":  "ghani-enterprise-hub",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\ghani-enterprise-hub"
+    },
+    {
+        "folder":  "ghani-jasa-secsion",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\ghani-jasa-secsion"
+    },
+    {
+        "folder":  "ghani-portal-dinamis",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\ghani-portal-dinamis"
+    },
+    {
+        "folder":  "ghani-super-suite",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\ghani-super-suite"
+    },
+    {
+        "folder":  "global-intel-webapp",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\global-intel-webapp"
+    },
+    {
+        "folder":  "hub-link",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\hub-link"
+    },
+    {
+        "folder":  "invoice-pro",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\invoice-pro"
+    },
+    {
+        "folder":  "kasir-umkm",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\kasir-umkm"
+    },
+    {
+        "folder":  "msft-exec-pmbok-hub",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\msft-exec-pmbok-hub"
+    },
+    {
+        "folder":  "notebook-history-auditor",
+        "hasApi":  false,
+        "hasPkg":  true,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\notebook-history-auditor"
+    },
+    {
+        "folder":  "promo-industri",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\promo-industri"
+    },
+    {
+        "folder":  "prompt-engineer-hub",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\prompt-engineer-hub"
+    },
+    {
+        "folder":  "riset-sinta",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\riset-sinta"
+    },
+    {
+        "folder":  "rizqighaniadinata.my.id",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\rizqighaniadinata.my.id"
+    },
+    {
+        "folder":  "ruangapi-client",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\ruangapi-client"
+    },
+    {
+        "folder":  "sim-aset-unugha",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\sim-aset-unugha"
+    },
+    {
+        "folder":  "sistem-informasi-lab",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\sistem-informasi-lab"
+    },
+    {
+        "folder":  "smkype-webapp",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\smkype-webapp"
+    },
+    {
+        "folder":  "untuk-syifa",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\untuk-syifa"
+    },
+    {
+        "folder":  "viz101-webapp",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\viz101-webapp"
+    },
+    {
+        "folder":  "wa-ai-super-hub",
+        "hasApi":  true,
+        "hasPkg":  true,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\wa-ai-super-hub"
+    },
+    {
+        "folder":  "web-pertama",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\web-pertama"
+    },
+    {
+        "folder":  "wifi-guard",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  false,
+        "path":  "E:\\Server\\Projects\\wifi-guard"
+    },
+    {
+        "folder":  "wifi-netralizer-webapp",
+        "hasApi":  false,
+        "hasPkg":  false,
+        "hasGit":  true,
+        "path":  "E:\\Server\\Projects\\wifi-netralizer-webapp"
+    }
+]
