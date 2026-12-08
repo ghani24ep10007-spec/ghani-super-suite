@@ -9,3 +9,11 @@ vault-files/
 .env*
 
 logs/
+# [Security Hardening - Auto Added]
+.env.*.local
+.env.supabase.generated
+*.sqlite
+*.db
+*.key
+supabase-master.env
+.next/
