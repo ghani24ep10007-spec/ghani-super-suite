@@ -1,0 +1,11 @@
+name: Ecosystem Registry Sync
+on:
+  push:
+    branches: [ main ]
+jobs:
+  verify-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Manifest JSON
+        run: node -e "const fs=require('fs');const d=JSON.parse(fs.readFileSync('public/data/projects-manifest.json','utf8'));console.log('Total integrated projects:',d.length);"

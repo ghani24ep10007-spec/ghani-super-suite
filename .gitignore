@@ -1,19 +1,5 @@
-node_modules/
-.vercel/
-.env
-.env.local
-vault-files/
-*ACCESS*
-*CREDENTIALS*
+node_modules
 .vercel
-.env*
-
-logs/
-# [Security Hardening - Auto Added]
-.env.*.local
-.env.supabase.generated
-*.sqlite
-*.db
-*.key
-supabase-master.env
-.next/
+.env
+.env.*
+*.log

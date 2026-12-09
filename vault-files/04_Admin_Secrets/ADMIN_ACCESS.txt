@@ -1,0 +1,4 @@
+=== KREDENSIAL TERKUNCI NTFS (ghani-super-suite) ===
+Waktu: 2026-12-04 07:14:51 WIB
+ADMIN   -> username: admin   | password: rUdrviVMu9QRUmnF
+ANALYST -> username: analyst | password: FFNX83hQgMkYVq

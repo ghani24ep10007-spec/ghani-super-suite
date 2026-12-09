@@ -1,0 +1,274 @@
+[
+    {
+        "slug":  "absen-ghani",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://absen-ghani.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/absen-ghani.git",
+        "localPath":  "E:\\Server\\Projects\\absen-ghani"
+    },
+    {
+        "slug":  "barcode-instansi-pro",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://barcode-instansi-pro.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/barcode-instansi-pro.git",
+        "localPath":  "E:\\Server\\Projects\\barcode-instansi-pro"
+    },
+    {
+        "slug":  "buku-pms",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://buku-pms.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/buku-pms.git",
+        "localPath":  "E:\\Server\\Projects\\buku-pms"
+    },
+    {
+        "slug":  "catat-keuangan",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://catat-keuangan.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/catat-keuangan.git",
+        "localPath":  "E:\\Server\\Projects\\catat-keuangan"
+    },
+    {
+        "slug":  "corp-data-processor",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://corp-data-processor.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/corp-data-processor.git",
+        "localPath":  "E:\\Server\\Projects\\corp-data-processor"
+    },
+    {
+        "slug":  "corp-intel-hub",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://corp-intel-hub.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/corp-intel-hub.git",
+        "localPath":  "E:\\Server\\Projects\\corp-intel-hub"
+    },
+    {
+        "slug":  "demo-baru",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://demo-baru.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/demo-baru.git",
+        "localPath":  "E:\\Server\\Projects\\demo-baru"
+    },
+    {
+        "slug":  "dev-tools",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://tools.ghanisyifa.my.id/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/dev-tools.git",
+        "localPath":  "E:\\Server\\Projects\\dev-tools"
+    },
+    {
+        "slug":  "ds-kaggle",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://ds-kaggle.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/ds-kaggle.git",
+        "localPath":  "E:\\Server\\Projects\\ds-kaggle"
+    },
+    {
+        "slug":  "faqih-gateway-hub",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://faqih-gateway-hub.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/faqih-gateway-hub.git",
+        "localPath":  "E:\\Server\\Projects\\faqih-gateway-hub"
+    },
+    {
+        "slug":  "ghani-enterprise-hub",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://ghani-enterprise-hub.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/ghani-enterprise-hub.git",
+        "localPath":  "E:\\Server\\Projects\\ghani-enterprise-hub"
+    },
+    {
+        "slug":  "ghani-jasa-secsion",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://ghani-jasa-secsion.vercel.app/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/ghani-jasa-secsion.git",
+        "localPath":  "E:\\Server\\Projects\\ghani-jasa-secsion"
+    },
+    {
+        "slug":  "ghani-portal-dinamis",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://ghani-portal-dinamis.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/ghani-portal-dinamis.git",
+        "localPath":  "E:\\Server\\Projects\\ghani-portal-dinamis"
+    },
+    {
+        "slug":  "ghani-super-suite",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://ghani-super-suite.vercel.app/owner",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/ghani-super-suite.git",
+        "localPath":  "E:\\Server\\Projects\\ghani-super-suite"
+    },
+    {
+        "slug":  "global-intel-webapp",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://global-intel-webapp.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/global-intel-webapp.git",
+        "localPath":  "E:\\Server\\Projects\\global-intel-webapp"
+    },
+    {
+        "slug":  "hub-link",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://hub-link.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/hub-link.git",
+        "localPath":  "E:\\Server\\Projects\\hub-link"
+    },
+    {
+        "slug":  "invoice-pro",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://invoice.syifanur.my.id/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/invoice-pro.git",
+        "localPath":  "E:\\Server\\Projects\\invoice-pro"
+    },
+    {
+        "slug":  "kasir-umkm",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://kasir.syifanur.my.id/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/kasir-umkm.git",
+        "localPath":  "E:\\Server\\Projects\\kasir-umkm"
+    },
+    {
+        "slug":  "msft-exec-pmbok-hub",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://msft-exec-pmbok-hub.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/msft-exec-pmbok-hub.git",
+        "localPath":  "E:\\Server\\Projects\\msft-exec-pmbok-hub"
+    },
+    {
+        "slug":  "notebook-history-auditor",
+        "visibility":  "PRIVATE",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://notebook-history-auditor.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/notebook-history-auditor.git",
+        "localPath":  "E:\\Server\\Projects\\notebook-history-auditor"
+    },
+    {
+        "slug":  "promo-industri",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://promo-industri.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/promo-industri.git",
+        "localPath":  "E:\\Server\\Projects\\promo-industri"
+    },
+    {
+        "slug":  "prompt-engineer-hub",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://prompt-engineer-hub.vercel.app/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/prompt-engineer-hub.git",
+        "localPath":  "E:\\Server\\Projects\\prompt-engineer-hub"
+    },
+    {
+        "slug":  "riset-sinta",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://riset-sinta.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/riset-sinta.git",
+        "localPath":  "E:\\Server\\Projects\\riset-sinta"
+    },
+    {
+        "slug":  "rizqighaniadinata.my.id",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://rizqighaniadinata.my.id/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/rizqighaniadinata.my.id.git",
+        "localPath":  "E:\\Server\\Projects\\rizqighaniadinata.my.id"
+    },
+    {
+        "slug":  "ruangapi-client",
+        "visibility":  "PRIVATE",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://ruangapi-client.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/ruangapi-client.git",
+        "localPath":  "E:\\Server\\Projects\\ruangapi-client"
+    },
+    {
+        "slug":  "sim-aset-unugha",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://app.syifanur.my.id/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/sim-aset-unugha.git",
+        "localPath":  "E:\\Server\\Projects\\sim-aset-unugha"
+    },
+    {
+        "slug":  "sistem-informasi-lab",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://sistem-informasi-lab.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/sistem-informasi-lab.git",
+        "localPath":  "E:\\Server\\Projects\\sistem-informasi-lab"
+    },
+    {
+        "slug":  "smkype-webapp",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://smkype-webapp.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/smkype-webapp.git",
+        "localPath":  "E:\\Server\\Projects\\smkype-webapp"
+    },
+    {
+        "slug":  "untuk-syifa",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://selamanya.syifanur.my.id/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/untuk-syifa.git",
+        "localPath":  "E:\\Server\\Projects\\untuk-syifa"
+    },
+    {
+        "slug":  "viz101-webapp",
+        "visibility":  "PUBLIC",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://viz101-webapp.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/viz101-webapp.git",
+        "localPath":  "E:\\Server\\Projects\\viz101-webapp"
+    },
+    {
+        "slug":  "wa-ai-super-hub",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://wa-ai-super-hub.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/wa-ai-super-hub.git",
+        "localPath":  "E:\\Server\\Projects\\wa-ai-super-hub"
+    },
+    {
+        "slug":  "web-pertama",
+        "visibility":  "PUBLIC",
+        "platform":  "Vercel",
+        "liveUrl":  "https://web-pertama.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/web-pertama.git",
+        "localPath":  "E:\\Server\\Projects\\web-pertama"
+    },
+    {
+        "slug":  "wifi-guard",
+        "visibility":  "PRIVATE",
+        "platform":  "Cloudflare Pages",
+        "liveUrl":  "https://wifi.ghanisyifa.my.id/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/wifi-guard.git",
+        "localPath":  "E:\\Server\\Projects\\wifi-guard"
+    },
+    {
+        "slug":  "wifi-netralizer-webapp",
+        "visibility":  "PRIVATE",
+        "platform":  "Vercel",
+        "liveUrl":  "https://wifi-netralizer-webapp.pages.dev/",
+        "githubRepo":  "https://github.com/ghani24ep10007-spec/ghani-wifi-netralizer.git",
+        "localPath":  "E:\\Server\\Projects\\wifi-netralizer-webapp"
+    }
+]
